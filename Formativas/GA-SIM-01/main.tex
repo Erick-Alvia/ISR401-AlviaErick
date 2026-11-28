@@ -1,1 +1,344 @@
-Aqui va el documento en latex.
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\graphicspath{{Figuras/}}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{microtype}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=blue,
+    pdftitle={GA-SIM-01 - Negociación y priorización de requisitos}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\rhead{
+    \footnotesize
+    Ingeniería de Requerimientos (ISR-401) | GA-SIM-01
+}
+
+\lhead{
+    \footnotesize
+    UTEQ - Ingeniería de Software
+}
+
+\cfoot{\thepage}
+
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+
+\setlist[itemize]{
+    leftmargin=*,
+    topsep=2pt,
+    itemsep=1pt
+}
+
+\setlist[enumerate]{
+    leftmargin=*,
+    topsep=2pt,
+    itemsep=1pt
+}
+
+\titlespacing*{\section}{0pt}{1.2ex}{0.5ex}
+\titlespacing*{\subsection}{0pt}{0.9ex}{0.4ex}
+
+\newcommand{\sepbox}[1]{
+    \fcolorbox{black}{gray!15}{
+        \parbox{0.95\linewidth}{
+            \centering
+            \vspace{0.12cm}
+            #1
+            \vspace{0.12cm}
+        }
+    }
+}
+
+\begin{document}
+
+% =============================================================================
+% PORTADA INSTITUCIONAL
+% =============================================================================
+
+\begin{titlepage}
+\pagenumbering{gobble}
+\centering
+
+{\bfseries\Large
+UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO\par}
+
+\vspace{0.2cm}
+
+{\bfseries\large
+FACULTAD DE CIENCIAS DE LA COMPUTACIÓN\par}
+
+{\bfseries\large
+CARRERA DE INGENIERÍA DE SOFTWARE\par}
+
+\vspace{0.4cm}
+
+\rule{\linewidth}{0.5mm}\\[0.3cm]
+
+{\huge\bfseries
+TRABAJO GRUPAL GA-SIM-01\par}
+
+\vspace{0.2cm}
+
+
+\rule{\linewidth}{0.5mm}\\[0.6cm]
+
+\begin{minipage}{0.48\textwidth}
+    \begin{flushleft}
+    \large
+
+    \textbf{Asignatura:}
+    Ingeniería de Requerimientos (ISR-401)\\
+
+    \textbf{Estudiantes:}
+    Alvia Villegas Erick Adalberto\\
+    Chalacan Toala Yerai David \\
+    Alcivar Velez Anderson Adonis
+
+    \textbf{Docente:}
+    Gleiston Cicerón Guerrero Ulloa, PhD\\
+
+    \textbf{Modalidad:}
+     Grupal
+
+    \end{flushleft}
+\end{minipage}
+\begin{minipage}{0.48\textwidth}
+    \begin{flushright}
+    \large
+
+    \textbf{Fecha límite:}
+    28/11/2026\\
+
+    \textbf{Nivel:}
+    4.º, paralelo A\\
+
+
+    \end{flushright}
+\end{minipage}
+
+\vspace{0.5cm}
+
+\sepbox{
+    \textbf{URL del Repositorio Git Público:}\\
+    \texttt{https://github.com/Erick-Alvia/ISR401-AlviaErick}
+}
+
+\vspace{0.6cm}
+
+
+\vfill
+
+{\small Quevedo - Los Ríos - Ecuador\par}
+{\small 2026\par}
+
+\end{titlepage}
+
+
+\pagenumbering{arabic}
+
+\section{Comparación de las cuatro posiciones(roles)}
+
+Clave: M = Must, S = Should, C = Could, W = Won't.
+
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.05cm}|>{\raggedright\arraybackslash}p{1.55cm}|>{\raggedright\arraybackslash}p{1.62cm}|>{\raggedright\arraybackslash}p{2.00cm}|>{\raggedright\arraybackslash}p{1.52cm}|>{\raggedright\arraybackslash}p{1.40cm}|>{\raggedright\arraybackslash}p{1.90cm}|}
+\hline
+\rowcolor{gray!17} \textbf{ID} & \textbf{Gerente} & \textbf{Usuario} & \textbf{Desarrollador} & \textbf{Auditor} & \textbf{Final} & \textbf{Situación} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{gray!17} \textbf{ID} & \textbf{Gerente} & \textbf{Usuario} & \textbf{Desarrollador} & \textbf{Auditor} & \textbf{Final} & \textbf{Situación} \\
+\hline
+\endhead
+R-01 & M & M & M & M & M & Coinciden \\
+\hline
+R-02 & M & M & M & M & M & Coinciden \\
+\hline
+R-03 & S & M & S & S & S & Diferencia \\
+\hline
+R-04 & M & S & S & M & M & Diferencia \\
+\hline
+R-05 & S & M & S & S & S & Diferencia \\
+\hline
+R-06 & M & S & M & M & M & Diferencia \\
+\hline
+R-07 & S & M & S & M & M & Diferencia \\
+\hline
+R-08 & W & S & W & W & W & Diferencia \\
+\hline
+R-09 & M & C & C & S & S & Diferencia \\
+\hline
+R-10 & M & M & M & M & M & Coinciden \\
+\hline
+\end{longtable}
+\endgroup
+
+\section{Proceso propuesto de resolución de conflictos}
+
+Para llegar a un acuerdo, comparamos las prioridades de cada rol mediante el método MoSCoW y utilizamos la votación ponderada, considerando el valor de negocio (40 \%), el riesgo técnico (30 \%) y el esfuerzo (30 \%). Después, analizamos los requisitos que presentaban mayores diferencias y acordamos unas soluciones adecuadas, dando prioridad a las funciones mas importantes del sistema. De esta manera, obtuvimos una propuesta de clasificación final que busca satisfacer las necesidades de los usuarios.
+
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.10cm}|>{\raggedright\arraybackslash}p{3.10cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{7.05cm}|}
+\hline
+\rowcolor{gray!17} \textbf{Req.} & \textbf{Posiciones enfrentadas} & \textbf{Salida propuesta} & \textbf{Justificación y salvaguarda} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{gray!17} \textbf{Req.} & \textbf{Posiciones enfrentadas} & \textbf{Salida propuesta} & \textbf{Justificación y salvaguarda} \\
+\hline
+\endhead
+R-03 & Usuario: Must; gerente, desarrollador y auditor: Should. & Should & La matrícula debe contar con una vía de pago o validación institucional alternativa; sin esa alternativa, hay que replantear el acuerdo. \\
+\hline
+R-04 & Gerente/auditor: Must; usuario/desarrollador: Should. & Must & La bitácora de inscripciones y anulaciones es una proteccion de integridad y reclamaciones; se tiene que definir eventos mínimos y controles de acceso. \\
+\hline
+R-05 & Usuario: Must; los demás: Should. & Should & Permitir trámite de excepción si se ha documentado fuera de la plataforma durante la primera versión, sin autorizar un aumento de cupos arbitrarios. \\
+\hline
+R-06 & Gerente, desarrollador y auditor: Must; usuario: Should. & Must & La matrícula depende de datos institucionales confiables; validar disponibilidad y contrato de integración antes de comprometer una fecha. \\
+\hline
+R-07 & Usuario/auditor: Must; gerente/desarrollador: Should. & Must condicionado & La exigencia 3000 usuarios y p95 $<$3 s se toma como criterio de puesta en producción. Si no es factible, se escala para renegociar alcance/capacidad. \\
+\hline
+R-08 & Usuario: Should; gerente, desarrollador y auditor: Won't. & Won't & Aplazar las apps nativas por doble mantenimiento; la experiencia móvil web se evaluará mediante una decisión distinta. \\
+\hline
+R-09 & Gerente: Must; usuario/desarrollador: Could; auditor: Should. & Should & No bloquea confirmar matrículas; se programa después de cerrar el proceso principal y conservar datos. \\
+\hline
+\end{longtable}
+\endgroup
+
+\clearpage
+\section{Tabla general y única de MoSCoW}
+
+ Aqui tenemos una tabla MoSCow propuesta de compromiso basada en necesidad operativa, obligaciones de control, dependencias y viabilidad. Must no implica necesariamente alto P: la urgencia y la complejidad se informan por separado.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.10cm}|>{\raggedright\arraybackslash}p{5.05cm}|>{\raggedright\arraybackslash}p{2.00cm}|>{\raggedright\arraybackslash}p{4.80cm}|}
+\hline
+\rowcolor{gray!17} \textbf{ID} & \textbf{Requisito de la tabla} & \textbf{MoSCoW acordable} & \textbf{Justificación para la negociación} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{gray!17} \textbf{ID} & \textbf{Requisito de la tabla} & \textbf{MoSCoW acordable} & \textbf{Justificación para la negociación} \\
+\hline
+\endhead
+R-01 & Inscripción en línea de asignaturas de la malla vigente & Must & Sin inscripción no existe el servicio principal. \\
+\hline
+R-02 & Validación de prerrequisitos aprobados y cupos disponibles & Must & Impide inscripciones inválidas o sobrecupos. \\
+\hline
+R-03 & Pago en línea con tarjeta mediante pasarela externa & Should & Admitir pago institucional alternativo documentado en version 1. \\
+\hline
+R-04 & Bitácora no modificable de inscripciones, cambios y anulaciones & Must & Trazabilidad obligatoria para cambios y reclamos. \\
+\hline
+R-05 & Excepciones académicas: aprobación o rechazo por coordinador & Should & Excepciones pueden tratarse temporalmente por trámite formal. \\
+\hline
+R-06 & Integración de mallas, notas y paralelos institucionales & Must & Evitar duplicidad y desactualización de datos académicos. \\
+\hline
+R-07 & 3 000 usuarios concurrentes; tiempo menor a 3 s en el 95 \% & Must & Puerta de salida a producción por demanda máxima declarada. \\
+\hline
+R-08 & Aplicación móvil nativa para Android e iOS & Won't & Desarrollo nativo diferido; evaluar web adaptable por separado. \\
+\hline
+R-09 & Reportes gerenciales de inscritos por carrera, asignatura y paralelo & Should & Reportes pueden incorporarse tras el flujo principal. \\
+\hline
+R-10 & Cifrado y tratamiento conforme a protección de datos personales & Must & Condición de seguridad y cumplimiento antes de operar. \\
+\hline
+\end{longtable}
+\endgroup
+
+\clearpage
+\section{Tabla general y única de puntuación ponderada}
+
+Puntuaciones de compromiso propuestas para la negociación. Para R-07 se conserva la complejidad elevada reflejada por R = 1 y E = 1; su Must responde a la condición explícita de concurrencia y no a su facilidad de desarrollo.
+
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.10cm}|>{\raggedright\arraybackslash}p{5.20cm}|>{\raggedright\arraybackslash}p{1.13cm}|>{\raggedright\arraybackslash}p{1.13cm}|>{\raggedright\arraybackslash}p{1.13cm}|>{\raggedright\arraybackslash}p{1.00cm}|>{\raggedright\arraybackslash}p{1.55cm}|}
+\hline
+\rowcolor{gray!17} \textbf{ID} & \textbf{Requisito} & \textbf{V (40 \%)} & \textbf{R (30 \%)} & \textbf{E (30 \%)} & \textbf{P} & \textbf{MoSCoW} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{gray!17} \textbf{ID} & \textbf{Requisito} & \textbf{V (40 \%)} & \textbf{R (30 \%)} & \textbf{E (30 \%)} & \textbf{P} & \textbf{MoSCoW} \\
+\hline
+\endhead
+R-01 & Inscripción en línea de asignaturas de la malla vigente & 5 & 4 & 3 & 4,10 & Must \\
+\hline
+R-09 & Reportes gerenciales de inscritos por carrera, asignatura y paralelo & 4 & 4 & 4 & 4,00 & Should \\
+\hline
+R-02 & Validación de prerrequisitos aprobados y cupos disponibles & 5 & 3 & 3 & 3,80 & Must \\
+\hline
+R-10 & Cifrado y tratamiento conforme a protección de datos personales & 5 & 3 & 3 & 3,80 & Must \\
+\hline
+R-04 & Bitácora no modificable de inscripciones, cambios y anulaciones & 4 & 4 & 3 & 3,70 & Must \\
+\hline
+R-06 & Integración de mallas, notas y paralelos institucionales & 5 & 2 & 2 & 3,20 & Must \\
+\hline
+R-05 & Excepciones académicas: aprobación o rechazo por coordinador & 3 & 3 & 3 & 3,00 & Should \\
+\hline
+R-03 & Pago en línea con tarjeta mediante pasarela externa & 4 & 2 & 2 & 2,80 & Should \\
+\hline
+R-07 & 3 000 usuarios concurrentes; tiempo menor a 3 s en el 95 \% & 5 & 1 & 1 & 2,60 & Must \\
+\hline
+R-08 & Aplicación móvil nativa para Android e iOS & 2 & 1 & 1 & 1,40 & Won't \\
+\hline
+\end{longtable}
+\endgroup
+
+\section{Validación final}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.35cm}|>{\raggedright\arraybackslash}p{10.45cm}|}
+\hline
+\rowcolor{gray!17} \textbf{Criterio} & \textbf{Comprobación y pendiente} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{gray!17} \textbf{Criterio} & \textbf{Comprobación y pendiente} \\
+\hline
+\endhead
+Cuatro roles representados & Se incluyeron rol de Gerente(Alvia), Usuario Operativo(Alcivar), Desarrollador(Chalacan) y Auditor(Chalacan) con posición diferenciada. Ya que el equipo tiene 3 personas, una representará auditor aparte en este caso el compañero Chalacan. \\
+\hline
+MoSCoW colectivo & Se dispone de una única propuesta final de los 10 requisitos. \\
+\hline
+Votación ponderada & Hay V, R, E de 1 a 5, fórmula 40/30/30 y orden descendente para los 10 requisitos. \\
+\hline
+Conflictos & Se explicitan siete diferencias, alternativas y salidas justificadas. \\
+\hline
+Integridad de evidencias & No se atribuyen posiciones reales a quienes no participaron; sustituir la simulación por acuerdos confirmados antes de presentar como acta. \\
+\hline
+\end{longtable}
+\endgroup
+
+\end{document}
