@@ -1,0 +1,247 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\graphicspath{{Figuras/}}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{microtype}
+\usepackage{newtxtext,newtxmath}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=black,
+    urlcolor=black,
+    pdftitle={GA-EXP-02 - Informes de coevaluación}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\rhead{
+    \footnotesize
+    Ingeniería de Requerimientos (ISR-401) | GA-SUM-02
+}
+
+\lhead{
+    \footnotesize
+    UTEQ - Ingeniería de Software
+}
+
+\cfoot{\thepage}
+
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+
+\setlist[itemize]{
+    leftmargin=*,
+    topsep=2pt,
+    itemsep=1pt
+}
+
+\setlist[enumerate]{
+    leftmargin=*,
+    topsep=2pt,
+    itemsep=1pt
+}
+
+\titlespacing*{\section}{0pt}{1.2ex}{0.5ex}
+\titlespacing*{\subsection}{0pt}{0.9ex}{0.4ex}
+
+\newcommand{\sepbox}[1]{
+    \fcolorbox{black}{gray!15}{
+        \parbox{0.95\linewidth}{
+            \centering
+            \vspace{0.12cm}
+            #1
+            \vspace{0.12cm}
+        }
+    }
+}
+
+\begin{document}
+
+
+\begin{titlepage}
+\pagenumbering{gobble}
+\centering
+
+{\bfseries\Large
+UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO\par}
+
+\vspace{0.2cm}
+
+{\bfseries\large
+FACULTAD DE CIENCIAS DE LA COMPUTACIÓN\par}
+
+{\bfseries\large
+CARRERA DE INGENIERÍA DE SOFTWARE\par}
+
+\vspace{0.4cm}
+
+\rule{\linewidth}{0.5mm}\\[0.3cm]
+
+{\huge\bfseries
+INFORME DE EXPOSICION GA-EXP-02\par}
+
+\vspace{0.2cm}
+
+\rule{\linewidth}{0.5mm}\\[0.6cm]
+
+\begin{minipage}{0.48\textwidth}
+    \begin{flushleft}
+    \large
+
+    \textbf{Asignatura:}
+    Ingeniería de Requerimientos (ISR-401)\\
+
+    \textbf{Estudiante:}
+    Alvia Villegas Erick Adalberto
+
+    \textbf{Docente:}
+    Gleiston Cicerón Guerrero Ulloa, PhD\\
+
+    \textbf{Modalidad:}
+     Individual
+
+    \end{flushleft}
+\end{minipage}
+\begin{minipage}{0.48\textwidth}
+    \begin{flushright}
+    \large
+
+    \textbf{Fecha límite:}
+    12/12/2026\\
+
+    \textbf{Nivel:}
+    4.º, paralelo A\\
+
+    \end{flushright}
+\end{minipage}
+
+\vspace{0.5cm}
+
+\sepbox{
+    \textbf{URL del Repositorio Git Público:}\\
+    \texttt{https://github.com/Erick-Alvia/ISR401-AlviaErick}
+}
+
+\vspace{0.6cm}
+
+\vfill
+
+{\small Quevedo - Los Ríos - Ecuador\par}
+{\small 2026\par}
+
+\end{titlepage}
+
+\pagenumbering{arabic}
+
+% ================== INFORME 1 ==================
+\section*{Informe de coevaluación - BCCH -- Contreras}
+\textbf{Ingeniería de Requerimientos - GA-SUM-02}\par
+\subsection*{S1. Identificación}
+\textbf{Evaluador:} Alvia Villegas Erick Adalberto\\
+\textbf{Equipo evaluado:} BCCH -- Contreras\\
+\textbf{Tema:} IA generativa como apoyo a la elicitación\\
+\textbf{Actividad y fecha:} GA-SUM-02 -- 1 de diciembre de 2026\\
+\subsection*{S2. Registro de indicadores}
+{\small Escala de 0 a 4. Las evidencias vienen de mis apuntes y de las diapositivas.}\par
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{2.45cm}|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Indicador} & \textbf{Nivel} & \textbf{Evidencia}\\\hline
+D1. Guía & 3/4 & Presentó el caso PrintFlow y una prueba con Gemini en las diapositivas 6 a 9. Faltó comparar dos herramientas.\\\hline
+D2. Conceptos & 3/4 & Explicó qué es conocer las necesidades y por qué hay que revisar lo que produce la IA. En la diapositiva 2 citó IREB y SWEBOK.\\\hline
+D3. Parte técnica & 1/4 & Mostró resultados de Gemini en la diapositiva 8, pero no comparó dos herramientas con tres criterios.\\\hline
+D4. Análisis & 2/4 & En la diapositiva 9 mostró errores y requisitos que todavía necesitaban confirmación.\\\hline
+D5. Exposición & 2/4 & Contreras explicó casi toda la presentación. Las láminas se podían seguir, pero no anoté el tiempo ni preguntas respondidas.\\\hline
+D6. Fuentes & 3/4 & En la diapositiva 12 aparecen referencias con autores y enlaces. También hay citas al pie de varias láminas.\\\hline
+\end{tabularx}
+\endgroup
+\subsection*{S3. Nota sugerida}
+{\small Nota = (10 x 3 + 20 x 3 + 15 x 1 + 20 x 2 + 25 x 2 + 10 x 3) / 40 = 225 / 40 = 5,63/10.}\par
+\subsection*{S4. Retroalimentación}
+\textbf{Fortaleza:} Me pareció bueno que explicara que las preguntas y requisitos de Gemini todavía necesitaban revisión, en vez de darlos por correctos.\par
+\textbf{Por mejorar:} Podrían comparar Gemini con una entrevista u otra herramienta usando tres puntos claros y explicar cuál les sirve más para PrintFlow.\par
+
+% ================== INFORME 2 ==================
+\clearpage
+\section*{Informe de coevaluación - CES -- ReqView}
+\textbf{Ingeniería de Requerimientos - GA-SUM-02}\par
+\subsection*{S1. Identificación}
+\textbf{Evaluador:} Alvia Villegas Erick Adalberto\\
+\textbf{Equipo evaluado:} CES -- Mayra Córdova, Angelo Espinoza y Joseph Saltos\\
+\textbf{Tema:} Gestión de requisitos con ReqView\\
+\textbf{Actividad y fecha:} GA-SUM-02 -- 1 de diciembre de 2026\\
+\subsection*{S2. Registro de indicadores}
+{\small Escala de 0 a 4. Las evidencias vienen de mis apuntes y de las diapositivas.}\par
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{2.45cm}|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Indicador} & \textbf{Nivel} & \textbf{Evidencia}\\\hline
+D1. Guía & 4/4 & Expusieron para qué sirve ReqView, compararon con Jira y mostraron un ejemplo del sistema de tutorías. Se ve de la diapositiva 2 a la 14.\\\hline
+D2. Conceptos & 3/4 & Mayra habló sobre documentar, organizar y controlar requisitos. También distinguió la elicitación de la gestión, como en las láminas 2 y 3.\\\hline
+D3. Parte técnica & 4/4 & En la diapositiva 8 compararon ReqView y Jira en enfoque, organización, relaciones y forma de uso.\\\hline
+D4. Análisis & 3/4 & Mostraron una necesidad, un requisito y una prueba relacionados en la diapositiva 9. Faltó explicar mejor por qué elegir ReqView.\\\hline
+D5. Exposición & 2/4 & Participaron los tres. Anoté las ideas de Mayra y Angelo, pero no la explicación exacta de Joseph. No medí el tiempo ni anoté preguntas.\\\hline
+D6. Fuentes & 4/4 & La diapositiva 15 tiene las referencias y enlaces. Otras láminas indican de dónde sacaron la información.\\\hline
+\end{tabularx}
+\endgroup
+\subsection*{S3. Nota sugerida}
+{\small Nota = (10 x 4 + 20 x 3 + 15 x 4 + 20 x 3 + 25 x 2 + 10 x 4) / 40 = 310 / 40 = 7,75/10.}\par
+\subsection*{S4. Retroalimentación}
+\textbf{Fortaleza:} Se entendió bien la relación entre necesidad, requisito y prueba. El ejemplo del sistema de tutorías ayudó a ver para qué sirve ReqView.\par
+\textbf{Por mejorar:} Podrían decir de forma más directa por qué usarían ReqView y mostrar paso a paso qué cambió en la prueba cuando editaron el requisito.\par
+
+% ================== INFORME 3 ==================
+\clearpage
+\section*{Informe de coevaluación - FNR -- Rivera y StrictDoc}
+\textbf{Ingeniería de Requerimientos - GA-SUM-02}\par
+\subsection*{S1. Identificación}
+\textbf{Evaluador:} Alvia Villegas Erick Adalberto\\
+\textbf{Equipo evaluado:} FNR -- Rivera Rodríguez Joseph Jeremy\\
+\textbf{Tema:} Técnicas de elicitación y herramienta StrictDoc\\
+\textbf{Actividad y fecha:} GA-SUM-02 -- 1 de diciembre de 2026\\
+\subsection*{S2. Registro de indicadores}
+{\small Escala de 0 a 4. Las evidencias vienen de mis apuntes y de las diapositivas.}\par
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{2.45cm}|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Indicador} & \textbf{Nivel} & \textbf{Evidencia}\\\hline
+D1. Guía & 4/4 & Expuso técnicas de elicitación, una comparación de herramientas, su elección y una demostración de StrictDoc. Está entre las láminas 5 y 13.\\\hline
+D2. Conceptos & 3/4 & Rivera dijo que se debe comprender lo que necesita el usuario. Explicó entrevista, observación y cuestionarios, con fuentes al final.\\\hline
+D3. Parte técnica & 4/4 & En la diapositiva 8 comparó Jira, Enterprise Architect y StrictDoc según funciones, costo, trazabilidad y otros puntos.\\\hline
+D4. Análisis & 4/4 & En la diapositiva 10 recomendó StrictDoc para su proyecto por ser gratuito y funcionar con Git. También mencionó sus dificultades.\\\hline
+D5. Exposición & 2/4 & Según mis apuntes, Rivera hizo casi toda la exposición. Los códigos de las láminas 11 y 12 se veían pequeños. No anoté tiempo ni preguntas.\\\hline
+D6. Fuentes & 3/4 & Las láminas 16 y 17 tienen referencias con autores y enlaces. Parte del texto técnico era difícil de leer por su tamaño.\\\hline
+\end{tabularx}
+\endgroup
+\subsection*{S3. Nota sugerida}
+{\small Nota = (10 x 4 + 20 x 3 + 15 x 4 + 20 x 4 + 25 x 2 + 10 x 3) / 40 = 320 / 40 = 8,00/10.}\par
+\subsection*{S4. Retroalimentación}
+\textbf{Fortaleza:} Explicó por qué StrictDoc le convenía a su proyecto y no solo mostró sus funciones. También reconoció que hay cosas que aprender para usarlo.\par
+\textbf{Por mejorar:} Sería mejor agrandar los códigos de las diapositivas 11 y 12 o poner menos líneas para que se vean bien durante la exposición.\par
+\end{document}
