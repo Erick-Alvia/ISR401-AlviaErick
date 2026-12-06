@@ -1,0 +1,433 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\graphicspath{{Evidencias/}}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage{caption}
+\usepackage{amsmath}
+\usepackage{needspace}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=ieee,sorting=none,doi=true,url=true]{biblatex}
+\addbibresource{referencias (1).bib}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=black,urlcolor=blue,filecolor=black,pdftitle={GA-SUM-03 - PE-U2 - Elicitación y análisis de requisitos}}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\footnotesize Ingeniería de Requerimientos (ISR-401) $\mid$ GA-SUM-03}
+\lhead{\footnotesize UTEQ -- Ingeniería de Software}
+\cfoot{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\setlist[itemize]{leftmargin=*,topsep=2pt,itemsep=1pt}
+\setlist[enumerate]{leftmargin=*,topsep=2pt,itemsep=1pt}
+\titlespacing*{\section}{0pt}{1.2ex}{0.6ex}
+\titlespacing*{\subsection}{0pt}{1.0ex}{0.45ex}
+\newcommand{\sepbox}[1]{\fcolorbox{black}{gray!15}{\parbox{0.94\linewidth}{\centering\vspace{0.10cm}#1\vspace{0.10cm}}}}
+\newcommand{\fuente}[1]{\par{\footnotesize\textit{Fuente:} #1}\par}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcommand{\pendiente}{\textbf{Pendiente de verificación.}}
+\renewcommand{\arraystretch}{1.08}
+\begin{document}
+\begin{titlepage}
+\pagenumbering{gobble}
+\centering
+{\bfseries\Large UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO\par}
+\vspace{0.2cm}
+{\bfseries\large FACULTAD DE CIENCIAS DE LA COMPUTACIÓN\par}
+{\bfseries\large CARRERA DE INGENIERÍA DE SOFTWARE\par}
+\vspace{0.4cm}
+\rule{\linewidth}{0.5mm}\\[0.28cm]
+{\huge\bfseries GA-SUM-03 -- PE-U2\par}
+\vspace{0.2cm}
+{\large\bfseries Práctica experimental: elicitación y análisis de requisitos\par}
+\vspace{0.18cm}
+{\large Sistema de gestión de alojamientos estudiantiles en Quevedo\par}
+\rule{\linewidth}{0.5mm}\\[0.45cm]
+\begin{minipage}{0.59\textwidth}
+\raggedright\normalsize
+\textbf{Asignatura:} Ingeniería de Requerimientos (ISR-401)\\[0.12cm]
+\textbf{Integrantes:}\\
+Alvia Villegas Erick Adalberto\\
+Alcivar Velez Anderson Adonis\\
+Chalacan Toala Yerai David\\[0.1cm]
+\textbf{Docente:} Gleiston Cicerón Guerrero Ulloa, PhD\\
+\textbf{Modalidad:} Grupal
+\end{minipage}
+\hfill
+\begin{minipage}{0.38\textwidth}
+\raggedleft\normalsize
+\textbf{Nivel:} 4.º, paralelo A\\[0.12cm]
+\textbf{Fecha de entrega:} 05/12/2026\\[0.12cm]
+\textbf{Hora:} 23:59
+\end{minipage}
+\vspace{0.40cm}
+\sepbox{\textbf{Repositorio GitHub:}\\[0.12cm]{\fontsize{8.1}{10}\selectfont\href{https://github.com/Erick-Alvia/ISR401-AlviaErick/tree/main}{\nolinkurl{https://github.com/Erick-Alvia/ISR401-AlviaErick/tree/main}}}}
+\vspace{0.25cm}
+\vfill
+{\small Quevedo -- Los Ríos -- Ecuador\par}
+{\small 2026\par}
+\end{titlepage}
+\pagenumbering{arabic}
+\setcounter{tocdepth}{1}
+\tableofcontents
+\clearpage
+\section*{Procedencia y estado de la información}
+\addcontentsline{toc}{section}{Procedencia y estado de la información}
+El análisis se basa en la entrevista a una persona arrendataria (EA-01), la entrevista a una persona propietaria (EP-01) y una encuesta de veinte preguntas respondida por diez estudiantes (EC) \cite{arrendatario2026,propietaria2026,encuesta2026}. Las entrevistas permiten conocer prácticas y necesidades de dos perfiles; el cuestionario complementa la información con opiniones de estudiantes.
+
+Se distingue entre \textbf{declaraciones directas} (D), \textbf{inferencias o decisiones propuestas} (I) y asuntos \textbf{pendientes de confirmar} (P). La matriz reúne 33 requisitos candidatos, sujetos a revisión. No existen respuestas al instrumento Kano ni acuerdos de negociación documentados; ambos se presentan como actividades aún no aplicadas, sin atribuir decisiones a los participantes.
+
+\section{Plan e instrumentos de elicitación}
+\subsection{Identificación de las partes interesadas}
+Se emplean las categorías que aparecen en los materiales: la persona que busca o utiliza un arriendo, la persona propietaria que administra inmuebles y el estudiante que podría consultar anuncios. No se afirma que los diez estudiantes encuestados hayan sido arrendatarios, porque el propio cuestionario pregunta por experiencias directas o indirectas. No se dispuso del plan anterior FORM-TL-02; la organización descrita se reconstruyó a partir de los instrumentos y testimonios conservados.
+
+\begin{table}[H]\centering\small
+\caption{Participantes y enfoque de las fuentes observadas}\label{tab:roles}
+\begin{tabularx}{\textwidth}{@{}L{3.35cm}L{3.25cm}X@{}}\toprule
+\textbf{Perfil} & \textbf{Instrumento} & \textbf{Información aportada}\\\midrule
+Arrendatario EA-01 & Entrevista individual, PDF de 6 páginas & Precio, ubicación, transparencia, comprobantes, comunicación, transporte y vivienda.\\
+Propietaria EP-01 & Entrevista individual, PDF de 6 páginas & Disponibilidad, contrato, pagos, gastos, mantenimiento y gestión familiar autorizada.\\
+Estudiantes EC & Encuesta, 20 preguntas, $n=10$ & Opiniones sobre búsqueda, filtros, seguridad, acceso, funciones y disposición de uso.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Instrumentos, secuencia y datos de fechas}
+Las entrevistas incluyeron preguntas de contexto, procesos actuales, dificultades y propuestas de mejora. El cuestionario de Google Forms incluyó respuestas únicas, selección múltiple y una pregunta abierta. La encuesta registra fecha \textbf{5 de diciembre de 2026}; los PDF de entrevistas no especifican una fecha comprobable de aplicación. El registro de actividades se limita a fechas y duraciones disponibles.
+
+\begin{table}[H]\centering\small
+\caption{Cronología documental conocida y aspectos sin verificar}\label{tab:cronologia}
+\begin{tabularx}{\textwidth}{@{}L{3.3cm}L{3.2cm}X@{}}\toprule
+\textbf{Actividad} & \textbf{Fecha o duración} & \textbf{Evidencia y pendiente}\\\midrule
+Entrevista EA-01 & Fecha no informada; sin tiempos en PDF & Transcripción disponible; verificar consentimiento expreso y registro original.\\
+Entrevista EP-01 & Fecha no informada; aprox. 19:57 & Consta aceptación verbal en transcripción al inicio.\\
+Encuesta EC & 05/12/2026 & Se obtuvieron diez respuestas de estudiantes.\\
+Negociación y Kano & Sin aplicación registrada & Instrumento Kano y estrategia de negociación únicamente propuestos.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+El trabajo articula interrogación, consolidación, priorización y modelado conceptual. Para distinguir necesidades, requisitos y decisiones se consideran los marcos metodológicos de Pohl, IREB y SWEBOK 4.0 \cite{pohl2025,ireb2026,swebok2024}. Las decisiones específicas del dominio se sustentan en las evidencias EA-01, EP-01 y EC.
+
+\section{Entrevistas: evidencia obtenida}
+\subsection{EA-01: experiencia de la persona arrendataria}
+La entrevista describe la búsqueda inicial por redes sociales y la comprobación posterior mediante llamadas y visitas. La persona explica que prefirió un alojamiento ajustado a su presupuesto, aunque estuviera más alejado de la universidad; indica que valora la seguridad de la zona y el coste del desplazamiento. Al hablar de pagos, conserva comprobantes de transferencias. Para una plataforma digital solicita información clara y actualizada y propone un chat con registro de la conversación \cite{arrendatario2026}.
+
+\textbf{Localizadores importantes:} búsqueda y precio, pp. 2--3; contacto y comprobantes, pp. 3--4; información clara y chat, pp. 4--5. El PDF no incluye marcas de minuto, por lo que la trazabilidad se registra por página.
+
+La transcripción muestra la \textbf{solicitud} verbal de consentimiento, pero no contiene una respuesta expresa del participante. Esa comprobación debe hacerse contra el registro original antes de darla por acreditada.
+
+\subsection{EP-01: experiencia de la persona propietaria}
+La propietaria explica que difunde la disponibilidad mediante estados y contactos cercanos; mantiene la comunicación por teléfono; celebra contratos de arrendamiento; recibe pagos mediante transferencias; y registra ingresos y egresos en una libreta. El mantenimiento se comunica por teléfono y registra incidencias en su celular. También relata un caso pasado de salida de una persona inquilina con obligaciones pendientes, lo que influyó en su práctica de contratar por escrito \cite{propietaria2026}.
+
+\begin{table}[H]\centering\small
+\caption{Declaraciones con marcas temporales en EP-01}\label{tab:ep-tiempo}
+\begin{tabularx}{\textwidth}{@{}L{2.6cm}X@{}}\toprule
+\textbf{Marca registrada} & \textbf{Declaración sintetizada}\\\midrule
+01:51--02:01 & Consta respuesta afirmativa a la solicitud de consentimiento.\\
+07:06--08:12 & Anuncios informales, contactos y consultas de disponibilidad.\\
+08:46--09:00 & Firma de contrato antes de ocupar la propiedad.\\
+09:28--09:47 & El contrato define pagos mensuales; utiliza transferencias.\\
+11:26--11:40 & Atiende mantenimiento y lo registra en el celular.\\
+13:48--13:55 & Anota ingresos y egresos en una libreta.\\
+16:11--16:26 & Relata un incumplimiento de pago en el pasado.\\
+18:52--19:26 & Prefiere llamada rápida y mensajes o audios como alternativa.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+La existencia de un problema antiguo de impago \textbf{no demuestra} que la propietaria actual o el arrendatario EA-01 mantengan un conflicto entre sí. Ambas entrevistas se realizaron por separado y no hay evidencia de que las personas se conozcan.
+
+\section{Segunda técnica: encuesta mediante Google Forms}
+\subsection{Instrumento y alcance de la muestra}
+El informe de encuesta contiene veinte preguntas y diez respuestas registradas el 5 de diciembre de 2026. Las diez personas declararon ser estudiantes de entre dieciocho y veinticuatro años. Por tanto, no es una medición directa de la opinión de los propietarios. Las preguntas de selección múltiple se interpretan como frecuencias de personas que marcaron una alternativa y no como proporciones que deban sumar cien por ciento \cite{encuesta2026}.
+
+\subsection{Resultados seleccionados para el análisis de requisitos}
+\begin{figure}[H]\centering
+\includegraphics[width=.94\textwidth]{Evidencias/encuesta_resumen.png}
+\caption{Frecuencias relevantes de la encuesta (10 respuestas); reconstrucción con datos facilitados.}\label{fig:encuesta}
+\end{figure}
+\begin{table}[H]\centering\small
+\caption{Hallazgos de la encuesta y pregunta de procedencia}\label{tab:encuesta-res}
+\begin{tabularx}{\textwidth}{@{}L{1.92cm}L{2.12cm}X@{}}\toprule
+\textbf{Pregunta} & \textbf{Frecuencia} & \textbf{Qué permite afirmar}\\\midrule
+Q5 & 7/10 & Consideraron difícil buscar alojamiento en Quevedo.\\
+Q8 & 8/10 & Consideraron muy importante contar con información actualizada; los otros dos la consideraron importante.\\
+Q13 & 8/10 & Eligieron ubicación y cercanía universitaria como función de interés.\\
+Q15 & 7/10 & Prefirieron un sitio web adaptable a teléfono y computadora.\\
+Q17 & 7/10 & Situaron la protección de información personal como principal preocupación.\\
+Q18 & 9/10 & Respondieron «dispuesto» o «muy dispuesto» a probar la plataforma.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+La encuesta también evidencia diez menciones a redes sociales (Q7), siete a comparación de precios y servicios (Q13), siete a control de mensualidades (Q14) y siete a recomendaciones automáticas (Q19). Son \textbf{preferencias expresadas por la muestra}, no decisiones de implementación ni validación de necesidades de una población mayor. En algunas preguntas de selección múltiple se registraron más alternativas marcadas que el máximo descrito en el cuestionario; se conservan los datos, dejando constancia de esa inconsistencia instrumental.
+
+\section{Consolidación y trazabilidad de requisitos}
+\subsection{Convención de fuentes, tipos y estado}
+A = EA-01, entrevista al arrendatario (se cita página); P = EP-01, entrevista a la propietaria (se cita página y minuto cuando consta); Q = pregunta de encuesta (Q1--Q20). La columna de evidencia distingue \textbf{D} (apoyo directo) e \textbf{I} (inferencia de una solución). F significa funcional, NF no funcional y ALC decisión de alcance. La matriz se construye como \textbf{catálogo de candidatos}, sin firma de validación de partes interesadas. El criterio de singularidad y verificabilidad se toma como orientación de especificación, de acuerdo con los principios de formulación de requisitos de ISO/IEC/IEEE 29148:2018 \cite{iso29148}.
+
+La tabla \ref{tab:traza} contiene \textbf{33 requisitos candidatos} y \textbf{una decisión explícita de exclusión} (RC-34). No se contabiliza la exclusión como un comportamiento que deba implementar el sistema. Los localizadores se refieren a los archivos PDF recibidos, no a fuentes públicas.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|p{1.25cm}|p{7.1cm}|p{4.7cm}|p{1.05cm}|p{.75cm}|}
+\caption{Matriz de trazabilidad y prioridades \emph{propuestas} de RC-01 a RC-34}\label{tab:traza}\\\hline
+\textbf{ID / tipo} & \textbf{Enunciado candidato} & \textbf{Evidencia localizable} & \textbf{Pri.} & \textbf{Ev.}\\\hline\endfirsthead
+\multicolumn{5}{l}{\footnotesize Continuación de la tabla \thetable}\\\hline
+\textbf{ID / tipo} & \textbf{Enunciado candidato} & \textbf{Evidencia localizable} & \textbf{Pri.} & \textbf{Ev.}\\\hline\endhead
+\hline\multicolumn{5}{r}{\footnotesize Continúa en la página siguiente}\\\endfoot
+\hline\endlastfoot
+
+RC-01 / F & Consultar un listado de alojamientos anunciados como disponibles. & A:p.2; P:p.3, 7:49; Q8 & M & D \\ \hline
+RC-02 / F & Consultar para cada alojamiento su estado vigente de disponibilidad. & P:p.3, 7:49; Q8 & M & D \\ \hline
+RC-03 / F & Mostrar el precio mensual publicado en la ficha de alojamiento. & A:p.4; Q6; Q8 & M & D \\ \hline
+RC-04 / F & Filtrar alojamientos por un intervalo de precio seleccionado. & A:p.3; Q13 & M & I \\ \hline
+RC-05 / F & Filtrar alojamientos por sector o ubicación. & A:p.2-3; Q13 & M & I \\ \hline
+RC-06 / F & Mostrar información de cercanía a la universidad para cada inmueble. & A:p.3; Q13 (8/10) & S & D \\ \hline
+RC-07 / F & Presentar información del acceso al transporte, cuando el anunciante la facilite. & A:p.3 y p.5; Q6 & S & I \\ \hline
+RC-08 / F & Mostrar la descripción y las características del alojamiento anunciado. & A:p.3-4; Q8; Q13 & M & D \\ \hline
+RC-09 / F & Mostrar los servicios básicos incluidos y los no incluidos cuando se hayan registrado. & P:p.3, 10:28; Q13 & S & I \\ \hline
+RC-10 / F & Permitir comparar el precio y los servicios de alojamientos seleccionados. & A:p.2-3; Q6; Q13 (7/10) & S & D \\ \hline
+RC-11 / F & Permitir consultar las condiciones publicadas del arrendamiento antes del contacto. & P:p.3, 8:46; Q10; Q13 & M & D \\ \hline
+RC-12 / F & Facilitar un medio de contacto con la persona responsable del anuncio. & A:p.3, p.5; P:p.3, 7:49 & M & D \\ \hline
+RC-13 / F & Ofrecer mensajería interna con historial consultable por las partes participantes. & A:p.5; P:p.6, 19:14 & S & D \\ \hline
+RC-14 / F & Permitir al arrendador registrar una ficha de alojamiento con sus datos comerciales. & P:p.3, 7:06; Q14 & M & I \\ \hline
+RC-15 / F & Permitir al arrendador actualizar la disponibilidad de una unidad. & P:p.3, 7:49; Q8 & M & I \\ \hline
+RC-16 / F & Permitir asignar personas autorizadas para gestionar el alojamiento. & P:p.2, 5:18-5:56 & S & D \\ \hline
+RC-17 / F & Registrar los datos básicos de un contrato de arrendamiento asociado a una unidad. & P:p.3, 8:46; Q14 & M & D \\ \hline
+RC-18 / F & Registrar las fechas de inicio y fin de un contrato de arrendamiento. & P:p.4, 12:42 & S & I \\ \hline
+RC-19 / F & Registrar el depósito de garantía acordado, cuando exista. & P:p.4, 12:51; A:p.4 & S & I \\ \hline
+RC-20 / F & Registrar mensualidades pagadas y pendientes para cada contrato. & P:p.3, 9:28; Q9; Q14 & M & D \\ \hline
+RC-21 / F & Adjuntar y consultar comprobantes de las transferencias de alquiler. & A:p.4; P:p.3, 9:28 & S & D \\ \hline
+RC-22 / F & Mostrar fechas de vencimiento de las mensualidades registradas. & P:p.3, 9:28; Q14 (7/10) & S & I \\ \hline
+RC-23 / F & Permitir consultar un listado de pagos pendientes por contrato. & P:p.5, 16:11; Q9 & S & I \\ \hline
+RC-24 / F & Registrar ingresos y egresos vinculados con la administración de una propiedad. & P:p.4, 13:48; Q14 & S & D \\ \hline
+RC-25 / F & Registrar obligaciones y pagos de servicios básicos vinculados al inmueble. & P:p.4, 14:55; Q9 & S & D \\ \hline
+RC-26 / F & Registrar reportes de daños y solicitudes de mantenimiento de una unidad. & P:p.4, 11:26; A:p.4; Q9 & M & D \\ \hline
+RC-27 / F & Actualizar el estado de atención de una solicitud de mantenimiento registrada. & P:p.5, 17:31; Q14 & S & I \\ \hline
+RC-28 / F & Presentar información comercial de forma coherente entre ficha y consulta. & A:p.4-5; Q8; Q17 & S & I \\ \hline
+RC-29 / F & Registrar el estado de verificación del anuncio y de la identidad de su publicador. & Q16 (8/10); Q17 & S & I \\ \hline
+RC-30 / NF & Restringir el acceso a datos personales y registros según permisos del usuario. & Q17 (7/10); A:p.4-5 & M & I \\ \hline
+RC-31 / NF & Ofrecer una interfaz web utilizable en teléfono móvil y computadora. & Q15 (7/10); A:p.4 & M & D \\ \hline
+RC-32 / F & Recomendar alojamientos con base en presupuesto, ubicación y preferencias. & Q19 (7/10) & C & D \\ \hline
+RC-33 / F & Ofrecer recordatorios configurables de vencimientos mediante notificaciones. & Q14; Q19 & C & I \\ \hline
+RC-34 / ALC & Fuera del primer incremento: no ofrecer transporte ni conexión a internet propios (decisión de alcance propuesta). & A:p.5 (idea complementaria) & W & I \\ \hline
+\end{longtable}\endgroup
+\fuente{Elaboración analítica a partir de EA-01, EP-01 y EC; no representa aprobación de los participantes.}
+\subsection{Comprobación de consistencia de la matriz}
+Los requisitos sobre anuncios y disponibilidad proceden principalmente de la experiencia de búsqueda y de la práctica de recibir consultas por teléfono; los de contratos, mensualidades y mantenimiento provienen sobre todo de EP-01; los de privacidad, acceso web y filtros están reforzados por frecuencias de EC. Las propuestas técnicas específicas, como caducidad automática, validación documental o permisos detallados, \textbf{no se atribuyen directamente} a los entrevistados cuando no las expresaron.
+
+Las formulaciones todavía deben revisarse con usuarios: por ejemplo, «información actualizada» requiere definir responsable, frecuencia y criterio de desactualización. De igual modo, una verificación de identidad debe precisar qué documentos se solicitan, qué se conserva, quién accede y cómo se protege. No se establecen umbrales de rendimiento que ninguna fuente haya proporcionado. La norma ISO/IEC 25010:2023 ofrece un marco para precisar propiedades de calidad y seguridad de los requisitos pendientes de definición \cite{iso25010}.
+
+\section{Clasificación y priorización: MoSCoW y Kano}
+\subsection{Prioridades MoSCoW asignadas para discusión}
+La asignación MoSCoW sintetiza prioridades para un posible primer incremento; \textbf{no procede de una votación ni de un acuerdo formal}. La distribución por filas es: 15 Must, 16 Should y 2 Could. La fila Won't es una decisión de dejar fuera una propuesta de transporte e internet propios, no un requisito de funcionalidad. Las categorías se usan como una propuesta inicial de asignación de prioridad, pendiente de contraste con los interesados.
+
+\begin{table}[H]\centering\small
+\caption{Distribución de prioridades propuestas}\label{tab:moscow}
+\begin{tabularx}{\textwidth}{@{}L{2.35cm}L{1.9cm}X@{}}\toprule
+\textbf{Categoría} & \textbf{Cantidad} & \textbf{Criterio usado provisionalmente}\\\midrule
+Must (M) & 15 & Capacidades necesarias para consulta de anuncios, administración esencial y protección de registros.\\
+Should (S) & 16 & Funciones importantes con alternativas manuales o de incorporación posterior.\\
+Could (C) & 2 & Recomendaciones automáticas y recordatorios, potenciales mejoras.\\
+Won't (W) & 1 exclusión & No ofrecer en la primera versión transporte o internet propios (RC-34, decisión de alcance).\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{Prioridades que requieren validación especialmente cuidadosa}\label{tab:priorizaciones}
+\begin{tabularx}{\textwidth}{@{}L{1.65cm}L{1.2cm}X@{}}\toprule
+\textbf{Código} & \textbf{Nivel} & \textbf{Motivo de la propuesta y límite de la evidencia}\\\midrule
+RC-13 & S & Chat interno: EA-01 lo solicita; EP-01 prefiere la inmediatez de llamadas y mensajes.\\
+RC-29 & S & Verificación del anuncio: Q16 muestra interés; falta método y política de privacidad.\\
+RC-31 & M & Acceso web adaptable: Q15 registra siete preferencias; faltan pruebas de usabilidad.\\
+RC-32 & C & Recomendaciones: Q19 registra siete apoyos; los filtros son una alternativa inicial.\\
+RC-34 & W & Transporte o internet propios fue una propuesta individual, fuera del objeto inmediato del software.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+No se han estimado horas de desarrollo ni costos. La cantidad de requisitos de una categoría no equivale a su esfuerzo relativo, y la clasificación no constituye todavía una línea base aprobada.
+
+\subsection{Instrumento Kano propuesto para cinco características}
+Para aplicar el método Kano se prepararon \emph{preguntas funcionales y disfuncionales} sobre cinco características. El cuestionario de Google Forms recibido \textbf{no contiene esos pares}; por tanto, no es posible deducir categorías Kano de sus respuestas. El archivo \texttt{datos/kano\_instrumento\_pendiente.csv} incluye cinco pares de preguntas con campos sin completar, que \textbf{no son resultados}.
+
+\begin{table}[H]\centering\small
+\caption{Cinco características preparadas para un cuestionario Kano}\label{tab:kanocar}
+\begin{tabularx}{\textwidth}{@{}L{1.3cm}X L{3.05cm}@{}}\toprule
+\textbf{ID} & \textbf{Característica del caso} & \textbf{Requisitos vinculados}\\\midrule
+K-01 & Precios y disponibilidad actualizados & RC-02, RC-28\\
+K-02 & Búsqueda por precio y ubicación & RC-04, RC-05\\
+K-03 & Verificación del publicador y anuncio & RC-29\\
+K-04 & Registro y consulta de mensualidades & RC-20, RC-22\\
+K-05 & Mensajería con historial & RC-13\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Para cada característica se deben preguntar ambas formulaciones a la \textbf{misma persona}: «¿Cómo se sentiría si se incluyera esta característica?» y «¿Cómo se sentiría si no se incluyera?». La lista de respuestas diseñada para su aplicación es «Me gusta», «Debe ser así», «Me da igual», «Puedo aceptarlo» y «Me desagrada». \textbf{El instrumento está pendiente de aplicación.}
+
+\subsection{Matriz de evaluación Kano (sin datos de campo)}
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Esquema de interpretación funcional--disfuncional; no contiene respuestas}\label{tab:kanomatriz}
+\begin{tabular}{|p{2.4cm}|c|c|c|c|c|}\hline
+\textbf{Funcional / Disfuncional} & \textbf{Me gusta} & \textbf{Debe ser así} & \textbf{Indiferente} & \textbf{Aceptable} & \textbf{Me desagrada}\\\hline
+Me gusta & Q & A & A & A & O\\\hline
+Debe ser así & R & I & I & I & M\\\hline
+Indiferente & R & I & I & I & M\\\hline
+Aceptable & R & I & I & I & M\\\hline
+Me desagrada & R & R & R & R & Q\\\hline
+\end{tabular}
+\end{table}
+\textbf{Leyenda:} A = atractiva; O = unidimensional; M = básica; I = indiferente; R = inversa; Q = combinación contradictoria. No hay conteos por categoría ni características clasificadas porque faltan respuestas funcionales--disfuncionales.
+
+\subsection{Comparación entre MoSCoW y Kano: lo que puede concluirse}
+\begin{table}[H]\centering\small
+\caption{Comparación metodológica preparada, sin atribuir resultados Kano}\label{tab:compkano}
+\begin{tabularx}{\textwidth}{@{}L{4.7cm}L{2.2cm}X@{}}\toprule
+\textbf{Característica} & \textbf{MoSCoW} & \textbf{Kano obtenido}\\\midrule
+Precio y disponibilidad actualizados & M & No aplicado; sin categoría\\
+Filtros por precio y ubicación & M & No aplicado; sin categoría\\
+Verificación de anuncios & S & No aplicado; sin categoría\\
+Registro de mensualidades & M/S & No aplicado; sin categoría\\
+Mensajería con historial & S & No aplicado; sin categoría\\\bottomrule
+\end{tabularx}
+\end{table}
+La comparación posible es conceptual: MoSCoW organiza el compromiso de entrega, mientras que Kano permite analizar cómo se percibe tener o no una característica. \textbf{Todavía no existe una comparación de resultados empíricos}, porque el cuestionario Kano no fue aplicado.
+
+\section{Modelo conceptual del dominio}
+El modelo conceptual presenta ocho clases identificadas en la propuesta del sistema: \emph{Usuario}, \emph{Estudiante}, \emph{Propietario}, \emph{SolicitudArrendamiento}, \emph{Alojamiento}, \emph{ContratoArrendamiento}, \emph{Pago} e \emph{Incidencia}. La clase abstracta \texttt{Usuario} permite reunir los datos compartidos por los perfiles estudiante y propietario. El modelo no describe métodos ni interfaces de usuario.
+
+La asociación entre solicitudes y contratos es opcional en ambos extremos: se conserva para permitir que el proceso de solicitud no concluya necesariamente con un contrato y que pueda registrarse un contrato conocido por otros medios. Una propiedad puede mantener varios contratos a lo largo del tiempo, pero la regla sobre solapamiento de períodos de vigencia queda pendiente de validación. Las multiplicidades representan una hipótesis de dominio, no una política aprobada por las personas consultadas.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.97\textwidth,height=19.0cm,keepaspectratio]{Evidencias/modelo_dominio.png}
+\caption{Diagrama de clases del dominio de alojamientos estudiantiles: ocho clases y relaciones ortogonales.}
+\label{fig:clases}
+\end{figure}
+\fuente{Modelo organizado a partir de la propuesta del equipo y del diagrama facilitado; relaciones pendientes de validación.}
+
+\begin{table}[H]\centering\small
+\caption{Clases del modelo y procedencia conceptual}\label{tab:modelofuente}
+\begin{tabularx}{\textwidth}{@{}L{4.45cm}X@{}}\toprule
+\textbf{Clase} & \textbf{Relación con el dominio observado}\\\midrule
+Usuario, Estudiante y Propietario & Participación de estudiantes y propietarios en búsqueda, publicidad, consultas y reportes (EA-01; EP-01; EC).\\
+Alojamiento & Unidad ofrecida, características, precio mensual y disponibilidad (EA-01 pp. 2--4; EP-01 03:27--03:49 y 07:06--08:12).\\
+SolicitudArrendamiento & Contacto e interés por ocupar un alojamiento (EA-01 p. 3; EP-01 08:18--08:55).\\
+ContratoArrendamiento & Acuerdos de arriendo, fechas, garantía y precio pactado (EP-01 08:46, 12:42--13:15).\\
+Pago & Transferencias, mensualidades y comprobantes (EA-01 pp. 3--4; EP-01 09:28--09:47).\\
+Incidencia & Comunicación de daños y mantenimiento (EA-01 p. 4; EP-01 11:26 y 17:31).\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Negociación: divergencias documentadas y acuerdos pendientes}
+\subsection{Alcance: dos tensiones, no conflictos ya resueltos}
+La comparación de entrevistas permite observar \textbf{dos tensiones de intereses y prácticas}. No se dispone de una reunión conjunta registrada ni de un acuerdo formal. Los casos N-01 y N-02 se documentan como \textbf{asuntos para negociación}, no como conflictos declarados entre personas que hayan discutido entre sí.
+
+\subsection{N-01: veracidad de anuncios frente a administración informal}
+\begin{table}[H]\centering\small
+\caption{Ficha de divergencia N-01}\label{tab:n1}
+\begin{tabularx}{\textwidth}{@{}L{3.55cm}X@{}}\toprule
+\textbf{Elemento} & \textbf{Descripción documentada}\\\midrule
+Evidencia EA-01 & Solicita datos claros y precios transparentes, entrevista pp. 4--5.\\
+Evidencia EP-01 & Difunde disponibilidad por estados, vecinos y teléfono, 07:06--08:12.\\
+Clasificación propuesta & De datos e intereses (posible diferencia en actualización y confianza).\\
+Riesgo inferido & El anuncio puede quedar desactualizado si el responsable no informa cambios.\\
+Alternativas a negociar & Actualización manual con fecha; confirmación obligatoria antes de publicar; vencimiento de anuncios sin verificar.\\
+Solución \textbf{no aprobada} & Mostrar fecha de actualización y permitir corregir precio/disponibilidad.\\
+Registro pendiente & Validación de ambos roles, decisión, responsable y criterios de aceptación.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{N-02: historial de comunicación frente a inmediatez}
+\begin{table}[H]\centering\small
+\caption{Ficha de divergencia N-02}\label{tab:n2}
+\begin{tabularx}{\textwidth}{@{}L{3.55cm}X@{}}\toprule
+\textbf{Elemento} & \textbf{Descripción documentada}\\\midrule
+Evidencia EA-01 & Propone chat interno con historial, entrevista p. 5.\\
+Evidencia EP-01 & Prefiere llamadas rápidas y mensajes o audios, 18:52--19:26.\\
+Clasificación propuesta & De intereses y relación (registro frente a facilidad de contacto).\\
+Riesgo inferido & Chat obligatorio puede aumentar la carga; solo llamadas no dejan historial dentro de la plataforma.\\
+Alternativas a negociar & Chat; contacto alternativo; mensajes más resumen confirmado de acuerdos.\\
+Solución \textbf{no aprobada} & Ofrecer canales sujetos al consentimiento y guardar acuerdos relevantes solo con reglas definidas.\\
+Registro pendiente & Comprobar preferencias, privacidad y aceptación de la opción elegida.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Procedimiento propuesto para una negociación verificable}
+El equipo tendría que presentar a ambos perfiles una descripción objetiva de cada divergencia, comparar las alternativas, acordar criterios de facilidad de uso, confidencialidad y coste, y registrar una decisión de aceptación o rechazo. \textbf{No se dispone de fecha de negociación, lista de asistentes, acta, votación ni aprobación registrada.} Por tanto, no se afirma que esta estrategia ya se haya aplicado.
+
+\begin{table}[H]\centering\small
+\caption{Campos del acta de negociación pendientes de completar con hechos}\label{tab:acta}
+\begin{tabularx}{\textwidth}{@{}L{4.6cm}X@{}}\toprule
+\textbf{Campo} & \textbf{Estado real}\\\midrule
+Sesión, fecha, modalidad y participantes & No informados; pendiente de reunión válida.\\
+Conflictos considerados & N-01 y N-02, documentados como tensiones.\\
+Alternativas descartadas y razón & Pendiente de decisiones de interesados.\\
+Acuerdos, responsables y aprobación & No existen evidencias aportadas.\\
+IDs de requisitos ajustados & RC-02, RC-13, RC-15 y RC-28 requieren validación posterior.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Conclusiones sobre la información y brechas de elicitación}
+\subsection{Hallazgos respaldados por documentos}
+El material evidencia que, para la persona arrendataria consultada, el costo, la cercanía a la universidad y la claridad de las condiciones influyen en la búsqueda. La propietaria describe procesos de ocupación, contratos, transferencias, libreta de ingresos y gastos y comunicación directa ante daños. La encuesta de diez estudiantes aporta preferencias sobre actualización de anuncios, ubicación, privacidad y consulta desde una interfaz web adaptable. Esas fuentes sustentan una \textbf{primera matriz de candidatos}, pero no permiten estimar la demanda de todo Quevedo ni demostrar aceptación generalizada.
+
+\subsection{Calidad, consistencia y datos que faltan}
+Las dos entrevistas corresponden a perfiles distintos y permiten contrastar prácticas, aunque no incluyen un tercer rol. El cuestionario contiene diez respuestas de estudiantes y no representa directamente las prácticas de gestión de las personas propietarias. No existen respuestas Kano, actas de negociación ni aprobaciones formales de requisitos. Tampoco se aportó el plan inicial FORM-TL-02; el modelo conceptual permanece sujeto a revisión.
+
+\begin{table}[H]\centering\small
+\caption{Acciones necesarias antes de una entrega académica verificable}\label{tab:pendientes}
+\begin{tabularx}{\textwidth}{@{}L{4.45cm}X@{}}\toprule
+\textbf{Faltante} & \textbf{Evidencia requerida para poder afirmarlo}\\\midrule
+Tercer rol entrevistado & Entrevista y consentimiento verificables, transcripción anonimizada.\\
+Mínimo de segunda técnica & Ampliación efectiva de las respuestas y de los perfiles consultados.\\
+Kano aplicado & Pares respondidos por personas reales y tabla de clasificación reproducible.\\
+Conflictos negociados & Registro auténtico de decisiones, alternativas y aprobación de participantes.\\
+Plan FORM-TL-02 & Formativa y cambios reales realizados al plan.\\
+Modelo validado & Revisión de entidades y multiplicidades con personas del dominio.\\
+Condiciones administrativas & Confirmar la composición del equipo y la validez de la fecha de presentación.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Cierre del análisis}
+Con el material disponible se pudo obtener una cartera preliminar trazable y una propuesta de prioridades. Lo responsable es conservar sus incertidumbres: las respuestas no prueban que los requisitos hayan sido aceptados, ni que exista una negociación efectiva. La continuación del estudio debería centrarse en \textbf{validar lo escrito con las personas interesadas y completar evidencia de campo}, no en rellenar con testimonios supuestos.
+
+\section*{Declaración de herramientas de apoyo}
+\addcontentsline{toc}{section}{Declaración de herramientas de apoyo}
+Se utilizó \textbf{ChatGPT (OpenAI, GPT-6)} para apoyar la organización documental, la revisión de redacción, el diseño preliminar del diagrama y la edición de los archivos \LaTeX. El contenido se contrastó con las dos transcripciones y el informe de encuesta suministrados. La identificación de requisitos, prioridades y multiplicidades requiere revisión y validación final del equipo; no se atribuyen a los participantes respuestas o acuerdos no registrados.
+
+\printbibliography[heading=bibintoc,title={Referencias}]
+
+\appendix
+\section{Instrumento Kano pendiente de aplicación}
+El archivo \texttt{datos/kano\_instrumento\_pendiente.csv} contiene cinco parejas de preguntas; los campos de respuestas están vacíos. El instrumento está preparado, pero todavía no existen datos para calcular categorías Kano. Para evitar confundir las alternativas, cada participante tendría que contestar ambas formulaciones de una misma característica y cada par se clasificaría utilizando la tabla \ref{tab:kanomatriz}.
+
+\begin{table}[H]\centering\small
+\caption{Ejemplo estructural de pareja funcional--disfuncional; no respondida}\label{tab:ejemplokano}
+\begin{tabularx}{\textwidth}{@{}p{2.1cm}X@{}}\toprule
+\textbf{Tipo} & \textbf{Pregunta para K-01: precio y disponibilidad actualizados}\\\midrule
+Funcional & ¿Cómo se sentiría si la plataforma mostrara precio y disponibilidad actualizados?\\
+Disfuncional & ¿Cómo se sentiría si la plataforma NO mostrara precio y disponibilidad actualizados?\\
+Opciones en ambas & Me gusta; debe ser así; me da igual; puedo aceptarlo; me desagrada.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Trazabilidad documental y privacidad de evidencias}
+Se asignaron los códigos EA-01 y EP-01 para evitar nombres propios en el documento público. El material aportado contiene información contextual de personas reales, por lo que las transcripciones originales y cualquier audio o consentimiento deben conservarse \textbf{en espacio institucional privado}. El archivo \texttt{MANIFIESTO.md} (registro de evidencias conservado por el equipo) identifica los documentos originales mediante huellas SHA-256. El repositorio público debe conservar únicamente el manifiesto, el análisis agregado y los datos anonimizados, sin identidades de terceros.
+
+\textbf{Disponibilidad de minutos:} EP-01 incluye tiempos transcritos hasta 19:57; EA-01 se cita por página porque su PDF no contiene marcas temporales. Inventar minutos para EA-01 crearía una trazabilidad falsa. La encuesta se cita por pregunta Q1--Q20 y sus respuestas están en \texttt{datos/cuestionario\_anonimizado.csv}, con los comentarios libres omitidos por minimización. Los registros anonimizados no sustituyen al original privado si el docente solicita la comprobación de campo.
+
+\end{document}
