@@ -78,6 +78,7 @@ Organizar y documentar los productos desarrollados durante la segunda unidad, ma
 
 - **Anderson Adonis Alcivar Velez**
 - **Erick Adalberto Alvia Villegas**
+- **Yerai David Chalacan Toala**
 
 **Carrera:** Ingeniería de Software
 
