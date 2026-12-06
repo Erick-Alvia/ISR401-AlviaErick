@@ -28,7 +28,6 @@ PE-U2/
 ├── main.pdf
 ├── main.tex
 ├── readme.md
-└── referencias (1).bib
 ```
 
 ## 📑 Contenido
