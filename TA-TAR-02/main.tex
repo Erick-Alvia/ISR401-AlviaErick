@@ -1,1 +1,262 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2cm,right=2cm]{geometry}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage{caption}
+\usepackage{amsmath}
+\usepackage{needspace}
+\usepackage{csquotes}
+\usepackage{lastpage}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,filecolor=black,pdftitle={TA-TAR-02 - Priorización de requisitos}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small UTEQ · Ingeniería de Requerimientos (ISR-401)}
+\fancyhead[R]{\small TA-TAR-02 · Paralelo A}
+\fancyfoot[L]{\small Prof. Gleiston C. Guerrero-Ulloa, PhD}
+\fancyfoot[R]{\small Página \thepage\ de \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\setlist[itemize]{leftmargin=*,topsep=2pt,itemsep=1pt}
+\setlist[enumerate]{leftmargin=*,topsep=2pt,itemsep=1pt}
+\titlespacing*{\section}{0pt}{1.2ex}{0.6ex}
+\titlespacing*{\subsection}{0pt}{1.0ex}{0.45ex}
+\newcommand{\sepbox}[1]{\fcolorbox{black}{gray!15}{\parbox{0.94\linewidth}{\centering\vspace{0.10cm}#1\vspace{0.10cm}}}}
+\newcommand{\fuente}[1]{\par{\footnotesize\textit{Fuente:} #1}\par}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.13}
+\captionsetup{font=small,labelfont=bf}
+\begin{document}
+\begin{titlepage}
+\pagenumbering{gobble}
+\centering
+{\bfseries\Large UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO\par}
+\vspace{0.2cm}
+{\bfseries\large FACULTAD DE CIENCIAS DE LA COMPUTACIÓN\par}
+{\bfseries\large CARRERA DE INGENIERÍA DE SOFTWARE\par}
+\vspace{0.4cm}
+\rule{\linewidth}{0.5mm}\\[0.28cm]
+{\huge\bfseries TA-TAR-02 --- SUM\par}
+\vspace{0.2cm}
+{\large\bfseries Priorización de requisitos con MoSCoW, Kano y votación ponderada\par}
+\vspace{0.18cm}
+\rule{\linewidth}{0.5mm}\\[0.45cm]
+\begin{minipage}{0.59\textwidth}
+\raggedright\normalsize
+\textbf{Asignatura:} Ingeniería de Requerimientos (ISR-401)\\[0.12cm]
+\textbf{Estudiante:}\\
+Alvia Villegas Erick Adalberto\\
+\textbf{Docente:} Gleiston Cicerón Guerrero Ulloa, PhD\\
+\textbf{Modalidad:} Individual
+\end{minipage}
+\hfill
+\begin{minipage}{0.38\textwidth}
+\raggedleft\normalsize
+\textbf{Nivel:} 4.º, paralelo A\\[0.12cm]
+\textbf{Fecha de entrega:} 16/12/2026\\[0.12cm]
+\textbf{Hora:} 23:59
+\end{minipage}
+
+
+\vspace{1.65cm}
+
+
+\sepbox{\textbf{Repositorio GitHub:}\\[0.12cm]{\fontsize{8.1}{10}\selectfont\href{https://github.com/Erick-Alvia/ISR401-AlviaErick/tree/main}{\nolinkurl{https://github.com/Erick-Alvia/ISR401-AlviaErick/tree/main}}}}
+\vspace{0.25cm}
+\vfill
+{\small Quevedo -- Los Ríos -- Ecuador\par}
+{\small 2026\par}
+\end{titlepage}
+\clearpage
+\pagenumbering{arabic}
+\section*{Introducción}
+La priorización de requisitos permite definir qué capacidades aportan mayor valor y cuáles deben atenderse primero, considerando la operación del sistema, la seguridad de la información y las necesidades de los usuarios. Este trabajo analiza un \textbf{Sistema de Reservas y Check-in para un Hostal Turístico} a partir de un catálogo de 20 requisitos subdivididos en: 12 funcionales y 8 de calidad o restricciones.
+
+El catálogo se redactó tomando como referencia las recomendaciones de especificación verificable de ISO/IEC/IEEE 29148 \cite{iso29148} y los atributos de calidad de ISO/IEC 25010 \cite{iso25010}. Los procesos de gestión de habitaciones, reservas y recepción se contrastaron con documentación de operaciones hoteleras \cite{oracleRooms,oracleReservations}. Para las características de seguridad y accesibilidad se consideraron, respectivamente, OWASP ASVS \cite{owaspAsvs} y WCAG 2.2 \cite{wcag22}. Estas fuentes sustentan criterios técnicos generales, y no las puntuaciones de priorización como tal.
+
+
+\section{Catálogo y clasificación de requisitos}
+
+\small
+\begin{longtable}{@{}L{1.45cm}L{2.9cm}L{11.0cm}@{}}
+\caption{Catálogo de requisitos del sistema}\label{tab:req}\\
+\toprule
+\textbf{ID} & \textbf{Tipo / atributo} & \textbf{Descripción del requisito}\\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\footnotesize\itshape Tabla \thetable\ (continuación)}\\
+\toprule
+\textbf{ID} & \textbf{Tipo / atributo} & \textbf{Descripción del requisito}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textbf{RF-01} & Funcional & El sistema deberá permitir al administrador registrar cada habitación mediante un identificador único, categoría, capacidad máxima y estado de habilitación.\\
+\textbf{RF-02} & Funcional & El sistema deberá mostrar las habitaciones disponibles para un intervalo de fechas y una cantidad de huéspedes solicitada.\\
+\textbf{RF-03} & Funcional & El sistema deberá permitir al recepcionista crear una reserva asociada a un huésped, habitación, fecha de entrada y fecha de salida.\\
+\textbf{RF-04} & Funcional & El sistema deberá rechazar la confirmación de una reserva cuando sus fechas se superpongan con otra reserva confirmada de la misma habitación.\\
+\textbf{RF-05} & Funcional & El sistema deberá enviar al correo registrado del huésped un mensaje de confirmación que contenga el código de reserva y las fechas de alojamiento cuando su reserva cambie al estado ``Confirmado``.\\
+\textbf{RF-06} & Funcional & El sistema deberá permitir al recepcionista modificar las fechas de una reserva anterior al check-in cuando la habitación permanezca disponible.\\
+\textbf{RF-07} & Funcional & El sistema deberá permitir al recepcionista cancelar una reserva antes del check-in y cambiar su estado a ``Cancelado``.\\
+\textbf{RF-08} & Funcional & El sistema deberá permitir que un huésped con reserva confirmada complete los datos de registro previo a su llegada mediante un enlace asociado a su reserva.\\
+\textbf{RF-09} & Funcional & El sistema deberá permitir al recepcionista registrar una ficha de huésped con nombre, documento de identificación y datos de contacto.\\
+\textbf{RF-10} & Funcional & El sistema deberá permitir al recepcionista registrar el check-in de una reserva confirmada, almacenando la fecha y hora de llegada y cambiando su estado a ``En alojamiento``.\\
+\textbf{RF-11} & Funcional & El sistema deberá enviar un recordatorio por correo electrónico en las 24 horas antes de la fecha prevista de llegada a los huéspedes con reservas confirmadas que hayan habilitado esa comunicación.\\
+\textbf{RF-12} & Funcional & El sistema deberá mostrar, para la fecha seleccionada, un listado de reservas con llegada prevista que incluya código de reserva, huésped, habitación y estado de check-in.\\
+\textbf{RC-01} & Calidad & El sistema deberá responder al menos el 95\% de las consultas de disponibilidad en un máximo de 2 segundos, bajo una carga de prueba de hasta 20 usuarios concurrentes y 200 consultas.\\
+\textbf{RC-02} & Calidad & El sistema deberá completar al menos el 95\% de las operaciones de registro de check-in en un máximo de 3 segundos, en una prueba de 100 operaciones válidas con 20 usuarios concurrentes.\\
+\textbf{RC-03} & Calidad & El sistema deberá mantener una disponibilidad mensual mínima del 99,5\%, medida mediante comprobaciones de funcionamiento realizadas cada minuto.\\
+\textbf{RC-04} & Calidad & El sistema deberá denegar el 100\% de los intentos no autorizados en una batería de al menos 30 casos de prueba basada en una matriz de permisos de administrador, recepcionista y huésped.\\
+\textbf{RC-05} & Calidad & El sistema deberá utilizar TLS 1.2 o superior en el 100\% de las conexiones que transmitan credenciales o datos personales, verificándolo mediante revisión de configuración y pruebas de conexión.\\
+\textbf{RC-06} & Calidad & El sistema deberá permitir recuperar las reservas y fichas de huéspedes con un objetivo de punto de recuperación (RPO) máximo de 24 horas y un objetivo de tiempo de recuperación (RTO) máximo de 4 horas, comprobados mediante una prueba de restauración.\\
+\textbf{RC-07} & Calidad & Al menos 4 de cada 5 usuarios de prueba con funciones de recepción deberán completar, sin ayuda y en un máximo de 5 minutos por participante, un escenario definido de reserva y check-in.\\
+\textbf{RC-08} & Calidad & Las pantallas web de reservas y check-in deberán satisfacer el 100\% de los criterios aplicables de niveles A y AA de WCAG 2.2, verificados mediante pruebas manuales y automatizadas.\\
+\end{longtable}
+\normalsize
+\newpage
+\section{Priorización mediante MoSCoW}
+La técnica MoSCoW tiene como fin clasificar los requisitos en \emph{Must have} (indispensables), \emph{Should have} (importantes), \emph{Could have} (deseables) y \emph{Won't have} (excluidos de la versión considerada). En esta evaluación realizada se prioriza la integridad de las reservas, la recepción de huéspedes y las condiciones mínimas de protección y continuidad.
+
+\small
+\begin{longtable}{@{}L{1.45cm}L{2cm}L{11.85cm}@{}}
+\caption{Clasificación MoSCoW y justificación breve}\label{tab:moscow}\\
+\toprule
+\textbf{ID} & \textbf{MoSCoW} & \textbf{Justificación}\\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\footnotesize\itshape Tabla \thetable\ (continuación)}\\
+\toprule
+\textbf{ID} & \textbf{MoSCoW} & \textbf{Justificación}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textbf{RF-01} & Must & El registro de habitaciones es indispensable para administrar la disponibilidad del hostal.\\
+\textbf{RF-02} & Must & Consultar la disponibilidad es necesario para ofrecer habitaciones sin conflictos de fechas.\\
+\textbf{RF-03} & Must & Registrar reservas constituye la operación principal del sistema.\\
+\textbf{RF-04} & Must & Impedir reservas superpuestas evita asignaciones incompatibles y conflictos operativos.\\
+\textbf{RF-07} & Must & Cancelar reservas permite liberar habitaciones y conservar la disponibilidad correcta.\\
+\textbf{RF-09} & Must & La ficha del huésped es necesaria para identificar a las personas alojadas.\\
+\textbf{RF-10} & Must & Registrar el check-in es indispensable para controlar las llegadas y ocupaciones.\\
+\textbf{RC-03} & Must & La disponibilidad del servicio es necesaria para mantener las operaciones habituales del hostal.\\
+\textbf{RC-04} & Must & El control de acceso protege los datos y restringe las operaciones a usuarios autorizados.\\
+\textbf{RC-05} & Must & La transmisión protegida mediante TLS es esencial para resguardar información sensible.\\
+\textbf{RC-06} & Must & La recuperación de información evita pérdidas graves de reservas y registros de huéspedes.\\
+\textbf{RF-12} & Should & El listado de llegadas facilita la recepción, aunque las reservas pueden consultarse individualmente.\\
+\textbf{RC-01} & Should & El tiempo de consulta propuesto mejora la atención, pero requiere pruebas de rendimiento.\\
+\textbf{RC-07} & Should & Las pruebas de usabilidad permiten mejorar la facilidad de uso del proceso de reserva y check-in.\\
+\textbf{RC-08} & Should & La verificación integral de WCAG 2.2 mejora la accesibilidad y debe planificarse desde el diseño.\\
+\textbf{RF-05} & Could & La confirmación por correo puede sustituirse temporalmente por comunicación manual.\\
+\textbf{RF-06} & Could & Los cambios de fechas pueden gestionarse inicialmente mediante cancelación y nueva reserva.\\
+\textbf{RF-08} & Could & El registro previo agiliza la llegada, pero puede realizarse presencialmente.\\
+\textbf{RC-02} & Could & La optimización del tiempo de check-in puede pulirse después de comprobar su funcionamiento.\\
+\textbf{RF-11} & Won't & Los recordatorios automáticos pueden agregarse en una versión posterior del programa.\\
+\end{longtable}
+\normalsize
+\section{Evaluación mediante el modelo Kano}
+El cuestionario Kano plantea, para cada característica, una pregunta funcional (si está presente) y otra disfuncional (si está ausente). Las combinaciones de respuestas permiten clasificar cada requisito de acuerdo con la percepción de los encuestados.
+
+
+\section{Votación ponderada: ejercicio de aplicación}
+En una votación acumulativa de 100 puntos, cada persona reparte su presupuesto de puntos entre los requisitos. Este informe incluye \textbf{tres distribuciones}, a las que se identificaron como P-01, P-02 y P-03, para mostrar el procedimiento de cálculo.
+
+Los perfiles del ejercicio representan énfasis diferentes: P-01, operarios del hostal; P-02, experiencia de recepción y huéspedes; P-03, seguridad . Cada columna debe sumar un total de 100 puntos, y el resultado de cada requisito se calcularia de la siguiente forma:
+\begin{equation}
+ S_i = P_{01,i}+P_{02,i}+P_{03,i}.
+ \label{eq:puntos}
+\end{equation}
+La suma general es $\sum_i S_i=300$ puntos. El orden se obtiene ordenando $S_i$ de mayor a menor; las puntuaciones iguales conservan un empate.
+
+\begin{table}[H]
+\centering\small
+\caption{Matriz de votación ponderada (datos simulados)}\label{tab:votos}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+\textbf{ID} & \textbf{P-01} & \textbf{P-02} & \textbf{P-03} & \textbf{Resultado}\\\midrule
+RF-01 & 8 & 5 & 5 & \textbf{18}\\
+RF-02 & 12 & 12 & 9 & \textbf{33}\\
+RF-03 & 15 & 14 & 10 & \textbf{39}\\
+RF-04 & 12 & 10 & 12 & \textbf{34}\\
+RF-05 & 2 & 4 & 2 & \textbf{8}\\
+RF-06 & 3 & 5 & 2 & \textbf{10}\\
+RF-07 & 7 & 5 & 5 & \textbf{17}\\
+RF-08 & 1 & 4 & 1 & \textbf{6}\\
+RF-09 & 8 & 6 & 5 & \textbf{19}\\
+RF-10 & 11 & 10 & 7 & \textbf{28}\\
+RF-11 & 0 & 1 & 0 & \textbf{1}\\
+RF-12 & 5 & 5 & 3 & \textbf{13}\\
+RC-01 & 2 & 3 & 4 & \textbf{9}\\
+RC-02 & 1 & 2 & 2 & \textbf{5}\\
+RC-03 & 3 & 2 & 5 & \textbf{10}\\
+RC-04 & 4 & 2 & 9 & \textbf{15}\\
+RC-05 & 2 & 2 & 8 & \textbf{12}\\
+RC-06 & 2 & 2 & 7 & \textbf{11}\\
+RC-07 & 1 & 4 & 2 & \textbf{7}\\
+RC-08 & 1 & 2 & 2 & \textbf{5}\\
+\midrule
+\textbf{Total} & \textbf{100} & \textbf{100} & \textbf{100} & \textbf{300}\\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Orden resultante}
+\begin{table}[H]
+\centering\small
+\caption{Orden descendente de puntuación acumulada (simulación)}\label{tab:ranking}
+\begin{tabular}{@{}rll@{}}\toprule
+\textbf{Posición} & \textbf{Requisito} & \textbf{Puntos}\\\midrule
+1 & RF-03 & 39\\
+2 & RF-04 & 34\\
+3 & RF-02 & 33\\
+4 & RF-10 & 28\\
+5 & RF-09 & 19\\
+6 & RF-01 & 18\\
+7 & RF-07 & 17\\
+8 & RC-04 & 15\\
+9 & RF-12 & 13\\
+10 & RC-05 & 12\\
+11 & RC-06 & 11\\
+12 (empate) & RC-03 & 10\\
+12 (empate) & RF-06 & 10\\
+14 & RC-01 & 9\\
+15 & RF-05 & 8\\
+16 & RC-07 & 7\\
+17 & RF-08 & 6\\
+18 (empate) & RC-02 & 5\\
+18 (empate) & RC-08 & 5\\
+20 & RF-11 & 1\\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Lectura preliminar}
+En la simulación, RF-03 (registrar reservas) obtiene la mayor puntuación (39), seguido de RF-04 (evitar superposiciones, 34) y RF-02 (consultar disponibilidad, 33). También destacan RF-10 (check-in, 28) y RF-09 (ficha de huésped, 19). La concentración de puntos en estos procesos es coherente con su papel en la actividad cotidiana del hostal, pero \textbf{no constituye todavía una conclusión empírica sobre preferencias de usuarios reales}.
+
+\section{Comparación de métodos y correlación de Spearman}
+\textbf{Pendiente de resultados Kano.} Una vez consolidado el cuestionario se contrastarán MoSCoW, Kano y votación ponderada, identificando coincidencias, discrepancias y posibles causas. Se calculará la correlación de rangos de Spearman solicitada entre MoSCoW y la votación; para ello será necesario definir una conversión reproducible de las categorías MoSCoW a rangos y asignar rangos promedio a los empates. Se informará el coeficiente y su interpretación, sin presentar como observado un resultado basado en los votos simulados.
+
+\section{Propuesta de priorización para la primera versión}
+\textbf{Pendiente de integración final.} La lista definitiva se establecerá después de disponer de los resultados Kano y verificar la restricción del 60\% de esfuerzo estimado para \emph{Must}. Se ponderarán además las dependencias técnicas y las obligaciones de seguridad: un requisito con pocos puntos no podrá excluirse únicamente por su resultado en la votación si constituye una condición indispensable para operar de forma segura. Los requisitos pospuestos se acompañarán de una justificación específica.
+
+\section*{Conclusiones parciales}
+La clasificación inicial describe 20 requisitos verificables y MoSCoW distingue las funciones imprescindibles de las mejoras diferibles. La matriz de votación permite ejemplificar la asignación de 100 puntos y ordenar las puntuaciones de forma transparente. La validación de estas prioridades requiere todavía respuestas Kano, votos reales y estimaciones de esfuerzo; por ese motivo, la comparación definitiva y el alcance aprobado de la primera versión permanecen abiertos.
+
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+\end{document}
 
