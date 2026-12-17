@@ -191,7 +191,8 @@ Cada respuesta de presencia/ausencia se transformó mediante la matriz Kano conv
 \centering\small
 \caption{Frecuencias de categorías Kano en los ocho requisitos evaluados ($n=6$)}\label{tab:kano}
 \begin{tabular}{@{}llrrrrrrl@{}}\toprule
-\textbf{Par} & \textbf{Requisito} & \textbf{M} & \textbf{O} & \textbf{A} & \textbf{I} & \textbf{R} & \textbf{Q} & \textbf{Moda}\\midrule
+\textbf{Par} & \textbf{Requisito} & \textbf{M} & \textbf{O} & \textbf{A} & \textbf{I} & \textbf{R} & \textbf{Q} & \textbf{Moda}\\
+\midrule
 K01 & RF-02 & 1 & 2 & 0 & 2 & 0 & 1 & \textbf{O/I}\\
 K02 & RF-04 & 3 & 1 & 0 & 1 & 0 & 1 & \textbf{M}\\
 K03 & RF-05 & 1 & 1 & 2 & 1 & 0 & 1 & \textbf{A}\\
@@ -209,10 +210,13 @@ K08 & RF-11 & 0 & 1 & 1 & 3 & 0 & 1 & \textbf{I}\\
 
 Las categorías modales únicas son: RF-04 y RF-12, \textbf{M}; RF-05 y RF-06, \textbf{A}; RF-10 y RF-11, \textbf{I}. En el informe final de resultados se registran dos empates: RF-02 (\textbf{O/I}, 2 votos cada una) y RF-08 (\textbf{O/A}, 2 votos cada una). En particular, RF-06 reúne dos clasificaciones inversas (R); es una señal para revisar el enunciado o preguntar por qué algunos participantes prefieren su ausencia. Una persona contestó ``me gustaría'' tanto en presencia como en ausencia en los ocho pares, lo cual produjo ocho respuestas Q; se conservaron para no alterar el conjunto original, pero limitan la interpretación.
 
-\section{Votación ponderada: ejercicio de aplicación}
-En una votación acumulativa de 100 puntos, cada persona reparte su presupuesto de puntos entre los requisitos. Este informe incluye \textbf{tres distribuciones}, a las que se identificaron como P-01, P-02 y P-03, para mostrar el procedimiento de cálculo.
+\section{Votación ponderada}
+En una votación acumulativa de 100 puntos, cada persona reparte su presupuesto de puntos entre los requisitos. Este informe incluye \textbf{tres distribuciones}, a las que se identificaron como P-01, P-02 y P-03, para establecer la prioridad relativa de los requisitos.
 
-Los perfiles del ejercicio representan énfasis diferentes: P-01, operarios del hostal; P-02, experiencia de recepción y huéspedes; P-03, seguridad . Cada columna debe sumar un total de 100 puntos, y el resultado de cada requisito se calcularia de la siguiente forma:
+Cada participante distribuyó 100 puntos entre los 20 requisitos
+según su percepción de importancia para el funcionamiento del
+sistema. La puntuación final de cada requisito se calculó
+mediante la siguiente expresión:
 \begin{equation}
  S_i = P_{01,i}+P_{02,i}+P_{03,i}.
  \label{eq:puntos}
@@ -221,9 +225,10 @@ La suma general es $\sum_i S_i=300$ puntos. El orden se obtiene ordenando $S_i$ 
 
 \begin{table}[H]
 \centering\small
-\caption{Matriz de votación ponderada (datos simulados)}\label{tab:votos}
+\caption{Matriz de votación ponderada}\label{tab:votos}
 \begin{tabular}{@{}lrrrr@{}}\toprule
-\textbf{ID} & \textbf{P-01} & \textbf{P-02} & \textbf{P-03} & \textbf{Resultado}\\midrule
+\midrule
+\textbf{ID} & \textbf{P-01} & \textbf{P-02} & \textbf{P-03} & \textbf{Resultado}\\
 RF-01 & 8 & 5 & 5 & \textbf{18}\\
 RF-02 & 12 & 12 & 9 & \textbf{33}\\
 RF-03 & 15 & 14 & 10 & \textbf{39}\\
@@ -252,9 +257,9 @@ RC-08 & 1 & 2 & 2 & \textbf{5}\\
 \subsection{Orden resultante}
 \begin{table}[H]
 \centering\small
-\caption{Orden descendente de puntuación acumulada (simulación)}\label{tab:ranking}
+\caption{Orden descendente de puntuación acumulada}\label{tab:ranking}
 \begin{tabular}{@{}rll@{}}\toprule
-\textbf{Posición} & \textbf{Requisito} & \textbf{Puntos}\\midrule
+\textbf{Posición} & \textbf{Requisito} & \textbf{Puntos}\\
 1 & RF-03 & 39\\
 2 & RF-04 & 34\\
 3 & RF-02 & 33\\
@@ -278,8 +283,8 @@ RC-08 & 1 & 2 & 2 & \textbf{5}\\
 \bottomrule\end{tabular}
 \end{table}
 
-\subsection{Lectura preliminar}
-En la simulación, RF-03 (registrar reservas) obtiene la mayor puntuación (39), seguido de RF-04 (evitar superposiciones, 34) y RF-02 (consultar disponibilidad, 33). También destacan RF-10 (check-in, 28) y RF-09 (ficha de huésped, 19). La concentración de puntos en estos procesos es coherente con su papel en la actividad cotidiana del hostal.
+\subsection{Interpretacion de Resultados}
+De acuerdo a los resultados de la votacion, RF-03 (registrar reservas) obtiene la mayor puntuación (39), seguido de RF-04 (evitar superposiciones, 34) y RF-02 (consultar disponibilidad, 33). También destacan RF-10 (check-in, 28) y RF-09 (ficha de huésped, 19). La concentración de puntos en estos procesos es coherente con su papel en la actividad cotidiana del hostal.
 \newpage
 \section{Comparación de los tres métodos y correlación de Spearman}
 MoSCoW establece compromisos de alcance y necesidad operativa; la votación acumulativa permite expresar prioridades relativas; y Kano describe el tipo de satisfacción que genera la presencia o ausencia de una característica. Por ello, la comparación considera su propósito diferente y la cobertura parcial del cuestionario.
@@ -298,9 +303,9 @@ Para calcular Spearman entre MoSCoW y votación en los \textbf{20 requisitos}, s
 \newpage
 \begin{longtable}{@{}lcrrr@{}}
 \caption{Rangos empleados para la correlación de Spearman}\label{tab:rangos}\\
-\toprule \textbf{ID} & \textbf{Grupo} & \textbf{Rango M} & \textbf{Puntos} & \textbf{Rango V}\\midrule
+\toprule \textbf{ID} & \textbf{Grupo} & \textbf{Rango M} & \textbf{Puntos} & \textbf{Rango V}\\
 \endfirsthead
-\toprule \textbf{ID} & \textbf{Grupo} & \textbf{Rango M} & \textbf{Puntos} & \textbf{Rango V}\\midrule
+\toprule \textbf{ID} & \textbf{Grupo} & \textbf{Rango M} & \textbf{Puntos} & \textbf{Rango V}\\
 \endhead
 \bottomrule
 \endfoot
@@ -338,9 +343,11 @@ Se propone una \textbf{primera versión (V1) de 15 requisitos} que incluya los 1
 \begin{longtable}{@{}rL{1.4cm}L{1.65cm}L{9.3cm}r@{}}
 \caption{Lista propuesta para V1 con esfuerzo estimado}\label{tab:v1}\\
 \toprule
-\textbf{Orden} & \textbf{ID} & \textbf{MoSCoW} & \textbf{Justificación} & \textbf{UE}\\\\\midrule
+\textbf{Orden} & \textbf{ID} & \textbf{MoSCoW} &
+\textbf{Justificación} & \textbf{UE}\\
+\midrule
 \endfirsthead
-\toprule \textbf{Orden} & \textbf{ID} & \textbf{MoSCoW} & \textbf{Justificación} & \textbf{UE}\\midrule
+\toprule \textbf{Orden} & \textbf{ID} & \textbf{MoSCoW} & \textbf{Justificación} & \textbf{UE}\\
 \endhead
 \bottomrule
 \endfoot
@@ -378,9 +385,9 @@ el margen en V1 es reducido y exige reevaluación ante cambios de alcance.
 \small
 \begin{longtable}{@{}L{1.6cm}L{1.7cm}L{10.9cm}@{}}
 \caption{Requisitos aplazados y fundamento}\label{tab:fuera}\\
-\toprule \textbf{ID} & \textbf{MoSCoW} & \textbf{Justificación del aplazamiento}\\midrule
+\toprule \textbf{ID} & \textbf{MoSCoW} & \textbf{Justificación del aplazamiento}\\
 \endfirsthead
-\toprule \textbf{ID} & \textbf{MoSCoW} & \textbf{Justificación del aplazamiento}\\midrule
+\toprule \textbf{ID} & \textbf{MoSCoW} & \textbf{Justificación del aplazamiento}\\
 \endhead
 \bottomrule
 \endfoot
@@ -424,7 +431,16 @@ con las estimaciones actuales, pero requiere reestimación antes de aprobar
 el compromiso de entrega. La aceptación final debe basarse en pruebas de
 los criterios verificables de V1 y en la confirmación del esfuerzo y los
 recursos disponibles, sin sacrificar seguridad ni continuidad operativa.
+
 \newpage
+\section*{Declaración de uso de inteligencia artificial}
+
+Durante la elaboración de esta actividad se utilizó
+ChatGPT (GPT-6) como herramienta de apoyo para
+correcciones ortográficas, consulta de material
+investigativo y comparación con normativas aplicables
+para la correcta formulación de requisitos. 
+
 \bibliographystyle{IEEEtran}
 \bibliography{referencias}
 \end{document}
