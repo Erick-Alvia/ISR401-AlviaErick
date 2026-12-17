@@ -8,8 +8,8 @@
 
 | Técnica | Códigos | Registros | Evidencia |
 |---|---|---:|---|
-| Cuestionario Kano | K-01 a K-06 | 6 | `../datos/kano_respuestas_anonimizadas.csv`, `../datos/kano_calculo_individual.csv` |
-| Votación ponderada | P-01 a P-03 | 3 | `../datos/votacion_ponderada.csv` |
+| Cuestionario Kano | K-01 a K-06 | 6 | `../Datos/kano_respuestas_anonimizadas.csv`, `../datos/kano_calculo_individual.csv` |
+| Votación ponderada | P-01 a P-03 | 3 | `../Datos/votacion_ponderada.csv` |
 | **Total** | | **9 participantes distintos** | |
 
 Los seis códigos K corresponden, en orden, a los seis registros del CSV original. Los tres códigos P corresponden a tres personas adicionales, según la confirmación del responsable de la actividad. Cada participante P distribuyó exactamente 100 puntos entre los 20 requisitos, para un total de 300 puntos.
