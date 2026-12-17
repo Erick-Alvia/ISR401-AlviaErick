@@ -90,8 +90,7 @@ Alvia Villegas Erick Adalberto\\
 \section*{Introducción}
 La priorización de requisitos permite definir qué capacidades aportan mayor valor y cuáles deben atenderse primero, considerando la operación del sistema, la seguridad de la información y las necesidades de los usuarios. Este trabajo analiza un \textbf{Sistema de Reservas y Check-in para un Hostal Turístico} a partir de un catálogo de 20 requisitos subdivididos en: 12 funcionales y 8 de calidad o restricciones.
 
-El catálogo se redactó tomando como referencia las recomendaciones de especificación verificable de ISO/IEC/IEEE 29148 \cite{iso29148} y los atributos de calidad de ISO/IEC 25010 \cite{iso25010}. Los procesos de gestión de habitaciones, reservas y recepción se contrastaron con documentación de operaciones hoteleras \cite{oracleRooms,oracleReservations}. Para las características de seguridad y accesibilidad se consideraron, respectivamente, OWASP ASVS \cite{owaspAsvs} y WCAG 2.2 \cite{wcag22}. Estas fuentes sustentan criterios técnicos generales, y no las puntuaciones de priorización como tal.
-
+El catálogo se redactó tomando como referencia las recomendaciones de especificación verificable de ISO/IEC/IEEE 29148 \cite{iso29148} y los atributos de calidad de ISO/IEC 25010 \cite{iso25010}. Los procesos de gestión de habitaciones, reservas y recepción se contrastaron con documentación de operaciones hoteleras \cite{oracleRooms,oracleReservations}. Para las características de seguridad y accesibilidad se consideraron, respectivamente, OWASP ASVS \cite{owaspAsvs} y WCAG 2.2 \cite{wcag22}. 
 
 \section{Catálogo y clasificación de requisitos}
 
@@ -136,44 +135,79 @@ El catálogo se redactó tomando como referencia las recomendaciones de especifi
 La técnica MoSCoW tiene como fin clasificar los requisitos en \emph{Must have} (indispensables), \emph{Should have} (importantes), \emph{Could have} (deseables) y \emph{Won't have} (excluidos de la versión considerada). En esta evaluación realizada se prioriza la integridad de las reservas, la recepción de huéspedes y las condiciones mínimas de protección y continuidad.
 
 \small
-\begin{longtable}{@{}L{1.45cm}L{2cm}L{11.85cm}@{}}
+\begin{longtable}{@{}L{1.45cm}L{2cm}L{10.1cm}r@{}}
 \caption{Clasificación MoSCoW y justificación breve}\label{tab:moscow}\\
 \toprule
-\textbf{ID} & \textbf{MoSCoW} & \textbf{Justificación}\\
+\textbf{ID} & \textbf{MoSCoW} & \textbf{Justificación} & \textbf{Esfuerzo}\\
 \midrule
 \endfirsthead
-\multicolumn{3}{l}{\footnotesize\itshape Tabla \thetable\ (continuación)}\\
+\multicolumn{4}{l}{\footnotesize\itshape Tabla \thetable\ (continuación)}\\
 \toprule
-\textbf{ID} & \textbf{MoSCoW} & \textbf{Justificación}\\
+\textbf{ID} & \textbf{MoSCoW} & \textbf{Justificación} & \textbf{Esfuerzo}\\
 \midrule
 \endhead
 \bottomrule
 \endfoot
-\textbf{RF-01} & Must & El registro de habitaciones es indispensable para administrar la disponibilidad del hostal.\\
-\textbf{RF-02} & Must & Consultar la disponibilidad es necesario para ofrecer habitaciones sin conflictos de fechas.\\
-\textbf{RF-03} & Must & Registrar reservas constituye la operación principal del sistema.\\
-\textbf{RF-04} & Must & Impedir reservas superpuestas evita asignaciones incompatibles y conflictos operativos.\\
-\textbf{RF-07} & Must & Cancelar reservas permite liberar habitaciones y conservar la disponibilidad correcta.\\
-\textbf{RF-09} & Must & La ficha del huésped es necesaria para identificar a las personas alojadas.\\
-\textbf{RF-10} & Must & Registrar el check-in es indispensable para controlar las llegadas y ocupaciones.\\
-\textbf{RC-03} & Must & La disponibilidad del servicio es necesaria para mantener las operaciones habituales del hostal.\\
-\textbf{RC-04} & Must & El control de acceso protege los datos y restringe las operaciones a usuarios autorizados.\\
-\textbf{RC-05} & Must & La transmisión protegida mediante TLS es esencial para resguardar información sensible.\\
-\textbf{RC-06} & Must & La recuperación de información evita pérdidas graves de reservas y registros de huéspedes.\\
-\textbf{RF-12} & Should & El listado de llegadas facilita la recepción, aunque las reservas pueden consultarse individualmente.\\
-\textbf{RC-01} & Should & El tiempo de consulta propuesto mejora la atención, pero requiere pruebas de rendimiento.\\
-\textbf{RC-07} & Should & Las pruebas de usabilidad permiten mejorar la facilidad de uso del proceso de reserva y check-in.\\
-\textbf{RC-08} & Should & La verificación integral de WCAG 2.2 mejora la accesibilidad y debe planificarse desde el diseño.\\
-\textbf{RF-05} & Could & La confirmación por correo puede sustituirse temporalmente por comunicación manual.\\
-\textbf{RF-06} & Could & Los cambios de fechas pueden gestionarse inicialmente mediante cancelación y nueva reserva.\\
-\textbf{RF-08} & Could & El registro previo agiliza la llegada, pero puede realizarse presencialmente.\\
-\textbf{RC-02} & Could & La optimización del tiempo de check-in puede pulirse después de comprobar su funcionamiento.\\
-\textbf{RF-11} & Won't & Los recordatorios automáticos pueden agregarse en una versión posterior del programa.\\
+\textbf{RF-01} & Must & El registro de habitaciones es indispensable para administrar la disponibilidad del hostal. & 5\\
+\textbf{RF-02} & Must & Consultar la disponibilidad es necesario para ofrecer habitaciones sin conflictos de fechas. & 6\\
+\textbf{RF-03} & Must & Registrar reservas constituye la operación principal del sistema. & 7\\
+\textbf{RF-04} & Must & Impedir reservas superpuestas evita asignaciones incompatibles y conflictos operativos. & 5\\
+\textbf{RF-07} & Must & Cancelar reservas permite liberar habitaciones y conservar la disponibilidad correcta. & 4\\
+\textbf{RF-09} & Must & La ficha del huésped es necesaria para identificar a las personas alojadas. & 4\\
+\textbf{RF-10} & Must & Registrar el check-in es indispensable para controlar las llegadas y ocupaciones. & 5\\
+\textbf{RC-03} & Must & La disponibilidad del servicio es necesaria para mantener las operaciones habituales del hostal. & 4\\
+\textbf{RC-04} & Must & El control de acceso protege los datos y restringe las operaciones a usuarios autorizados. & 4\\
+\textbf{RC-05} & Must & La transmisión protegida mediante TLS es esencial para resguardar información sensible. & 3\\
+\textbf{RC-06} & Must & La recuperación de información evita pérdidas graves de reservas y registros de huéspedes. & 3\\
+\textbf{RF-12} & Should & El listado de llegadas facilita la recepción, aunque las reservas pueden consultarse individualmente. & 6\\
+\textbf{RC-01} & Should & El tiempo de consulta propuesto mejora la atención, pero requiere pruebas de rendimiento. & 9\\
+\textbf{RC-07} & Should & Las pruebas de usabilidad permiten mejorar la facilidad de uso del proceso de reserva y check-in. & 9\\
+\textbf{RC-08} & Should & La verificación integral de WCAG 2.2 mejora la accesibilidad y debe planificarse desde el diseño. & 10\\
+\textbf{RF-05} & Could & La confirmación por correo puede sustituirse temporalmente por comunicación manual. & 4\\
+\textbf{RF-06} & Could & Los cambios de fechas pueden gestionarse inicialmente mediante cancelación y nueva reserva. & 4\\
+\textbf{RF-08} & Could & El registro previo agiliza la llegada, pero puede realizarse presencialmente. & 4\\
+\textbf{RC-02} & Could & La optimización del tiempo de check-in puede pulirse después de comprobar su funcionamiento. & 2\\
+\textbf{RF-11} & Won't & Los recordatorios automáticos pueden agregarse en una versión posterior del programa. & 2\\
 \end{longtable}
 \normalsize
-\section{Evaluación mediante el modelo Kano}
-El cuestionario Kano plantea, para cada característica, una pregunta funcional (si está presente) y otra disfuncional (si está ausente). Las combinaciones de respuestas permiten clasificar cada requisito de acuerdo con la percepción de los encuestados.
 
+\textbf{Estimación relativa de esfuerzo.} Se emplean unidades de esfuerzo (UE) para
+comparar el tamaño previsto de cada requisito, no horas ni costos observados.
+Las 20 estimaciones suman 100 UE: \emph{Must} 50 UE (11 requisitos),
+\emph{Should} 34 UE (4), \emph{Could} 14 UE (4) y \emph{Won't} 2 UE (1).
+Por tanto, la condición del 60\% se cumple sobre el catálogo completo:
+\begin{equation}
+E_{\mathrm{Must}}=\frac{50}{100}\times100=50\%\leq60\%.
+\end{equation}
+
+
+\section{Evaluación mediante el modelo Kano}
+El cuestionario realizado a travez del modelo KANO presentó ocho pares de preguntas funcionales y disfuncionales (K01--K08), correspondientes a ocho de los 12 requisitos funcionales establecidos para el sistema. El archivo de respuestas contiene \textbf{seis registros con consentimiento afirmativo}: cuatro de personas identificadas como huéspedes, una con experiencia en recepción y una con experiencia en administración de alojamientos. Cinco indicaron haber utilizado servicios de alojamiento y una señaló que no. La muestra al ser pequeña y no probabilística; sus resultados son tomados como descriptivos y no deben generalizarse a toda la población usuaria.
+
+\subsection{Procedimiento de clasificación}
+Cada respuesta de presencia/ausencia se transformó mediante la matriz Kano convencional en una de seis clases: \textbf{M} (básico), \textbf{O} (unidimensional), \textbf{A} (atractivo), \textbf{I} (indiferente), \textbf{R} (inverso) y \textbf{Q} (cuestionable). Se contabilizó cada combinación, sin descartar respuestas conflictivas. La categoría modal se informa únicamente cuando existe un máximo único; en caso contrario se muestra el empate. Una respuesta Q identifica una combinación contradictoria o no interpretable de forma directa y no equivale automáticamente a rechazo de la característica.
+
+\begin{table}[H]
+\centering\small
+\caption{Frecuencias de categorías Kano en los ocho requisitos evaluados ($n=6$)}\label{tab:kano}
+\begin{tabular}{@{}llrrrrrrl@{}}\toprule
+\textbf{Par} & \textbf{Requisito} & \textbf{M} & \textbf{O} & \textbf{A} & \textbf{I} & \textbf{R} & \textbf{Q} & \textbf{Moda}\\midrule
+K01 & RF-02 & 1 & 2 & 0 & 2 & 0 & 1 & \textbf{O/I}\\
+K02 & RF-04 & 3 & 1 & 0 & 1 & 0 & 1 & \textbf{M}\\
+K03 & RF-05 & 1 & 1 & 2 & 1 & 0 & 1 & \textbf{A}\\
+K04 & RF-06 & 0 & 0 & 3 & 0 & 2 & 1 & \textbf{A}\\
+K05 & RF-08 & 0 & 2 & 2 & 1 & 0 & 1 & \textbf{O/A}\\
+K06 & RF-10 & 0 & 2 & 0 & 3 & 0 & 1 & \textbf{I}\\
+K07 & RF-12 & 2 & 1 & 1 & 1 & 0 & 1 & \textbf{M}\\
+K08 & RF-11 & 0 & 1 & 1 & 3 & 0 & 1 & \textbf{I}\\
+\bottomrule
+\end{tabular}
+\end{table}
+\fuente{Elaboración propia a partir de seis respuestas del cuestionario Kano, 16 de diciembre de 2026.}
+
+\textbf{Correspondencia:} K01--RF-02 (disponibilidad); K02--RF-04 (reservas superpuestas); K03--RF-05 (correo de confirmación); K04--RF-06 (cambio de fechas); K05--RF-08 (registro previo); K06--RF-10 (check-in); K07--RF-12 (listado de llegadas); K08--RF-11 (recordatorios).
+
+Las categorías modales únicas son: RF-04 y RF-12, \textbf{M}; RF-05 y RF-06, \textbf{A}; RF-10 y RF-11, \textbf{I}. En el informe final de resultados se registran dos empates: RF-02 (\textbf{O/I}, 2 votos cada una) y RF-08 (\textbf{O/A}, 2 votos cada una). En particular, RF-06 reúne dos clasificaciones inversas (R); es una señal para revisar el enunciado o preguntar por qué algunos participantes prefieren su ausencia. Una persona contestó ``me gustaría'' tanto en presencia como en ausencia en los ocho pares, lo cual produjo ocho respuestas Q; se conservaron para no alterar el conjunto original, pero limitan la interpretación.
 
 \section{Votación ponderada: ejercicio de aplicación}
 En una votación acumulativa de 100 puntos, cada persona reparte su presupuesto de puntos entre los requisitos. Este informe incluye \textbf{tres distribuciones}, a las que se identificaron como P-01, P-02 y P-03, para mostrar el procedimiento de cálculo.
@@ -189,7 +223,7 @@ La suma general es $\sum_i S_i=300$ puntos. El orden se obtiene ordenando $S_i$ 
 \centering\small
 \caption{Matriz de votación ponderada (datos simulados)}\label{tab:votos}
 \begin{tabular}{@{}lrrrr@{}}\toprule
-\textbf{ID} & \textbf{P-01} & \textbf{P-02} & \textbf{P-03} & \textbf{Resultado}\\\midrule
+\textbf{ID} & \textbf{P-01} & \textbf{P-02} & \textbf{P-03} & \textbf{Resultado}\\midrule
 RF-01 & 8 & 5 & 5 & \textbf{18}\\
 RF-02 & 12 & 12 & 9 & \textbf{33}\\
 RF-03 & 15 & 14 & 10 & \textbf{39}\\
@@ -220,7 +254,7 @@ RC-08 & 1 & 2 & 2 & \textbf{5}\\
 \centering\small
 \caption{Orden descendente de puntuación acumulada (simulación)}\label{tab:ranking}
 \begin{tabular}{@{}rll@{}}\toprule
-\textbf{Posición} & \textbf{Requisito} & \textbf{Puntos}\\\midrule
+\textbf{Posición} & \textbf{Requisito} & \textbf{Puntos}\\midrule
 1 & RF-03 & 39\\
 2 & RF-04 & 34\\
 3 & RF-02 & 33\\
@@ -245,18 +279,152 @@ RC-08 & 1 & 2 & 2 & \textbf{5}\\
 \end{table}
 
 \subsection{Lectura preliminar}
-En la simulación, RF-03 (registrar reservas) obtiene la mayor puntuación (39), seguido de RF-04 (evitar superposiciones, 34) y RF-02 (consultar disponibilidad, 33). También destacan RF-10 (check-in, 28) y RF-09 (ficha de huésped, 19). La concentración de puntos en estos procesos es coherente con su papel en la actividad cotidiana del hostal, pero \textbf{no constituye todavía una conclusión empírica sobre preferencias de usuarios reales}.
+En la simulación, RF-03 (registrar reservas) obtiene la mayor puntuación (39), seguido de RF-04 (evitar superposiciones, 34) y RF-02 (consultar disponibilidad, 33). También destacan RF-10 (check-in, 28) y RF-09 (ficha de huésped, 19). La concentración de puntos en estos procesos es coherente con su papel en la actividad cotidiana del hostal.
+\newpage
+\section{Comparación de los tres métodos y correlación de Spearman}
+MoSCoW establece compromisos de alcance y necesidad operativa; la votación acumulativa permite expresar prioridades relativas; y Kano describe el tipo de satisfacción que genera la presencia o ausencia de una característica. Por ello, la comparación considera su propósito diferente y la cobertura parcial del cuestionario.
+\subsection{Coincidencias y discrepancias}
+\begin{itemize}
+\item \textbf{Coincidencia fuerte:} RF-04 es \emph{Must}, ocupa el segundo lugar de la votación con 34 puntos y presenta moda Kano \textbf{M} con 3 de 6 respuestas. Los 3 resultados respaldan su tratamiento prioriario.
+\item \textbf{Coincidencia funcional con matiz:} RF-02 es \emph{Must} y tercero por 33 puntos, aunque Kano tiene empate entre \textbf{O} e \textbf{I}. Se conserva su prioridad por dependencia del proceso de reserva y por evitar consultas de disponibilidad incorrectas.
+\item \textbf{Discrepancia entre necesidad y percepción:} RF-10 es \emph{Must} y cuarto por 28 puntos, pero Kano presenta moda \textbf{I} con 3 respuestas. La indiferencia expresada por parte de la muestra no elimina la necesidad operativa de registrar el ingreso.
+\item \textbf{Discrepancia favorable a la inclusión:} RF-12 es \emph{Should}, noveno por 13 votos, mientras Kano le asigna como categoría más frecuente \textbf{M} con 2 respuestas. Es un candidato razonable para la primera versión si el esfuerzo lo permite.
+\item \textbf{Coincidencia en aplazamiento:} RF-11 es \emph{Won't}, último por 1 solo voto y tiene moda Kano \textbf{I} con 3 respuestas. Los tres resultados favorecen posponer los recordatorios.
+\item \textbf{Señales contrapuestas:} RF-06 es \emph{Could}, recibe 10 puntos y tiene moda \textbf{A} (3), pero también dos respuestas \textbf{R}. RF-08 es \emph{Could}, recibe 6 y registra un empate \textbf{O/A}; ambos requieren cautela al interpretar una muestra de seis casos.
+\end{itemize}
 
-\section{Comparación de métodos y correlación de Spearman}
-\textbf{Pendiente de resultados Kano.} Una vez consolidado el cuestionario se contrastarán MoSCoW, Kano y votación ponderada, identificando coincidencias, discrepancias y posibles causas. Se calculará la correlación de rangos de Spearman solicitada entre MoSCoW y la votación; para ello será necesario definir una conversión reproducible de las categorías MoSCoW a rangos y asignar rangos promedio a los empates. Se informará el coeficiente y su interpretación, sin presentar como observado un resultado basado en los votos simulados.
-
+\subsection{Conversión a rangos y correlación de Spearman}
+Para calcular Spearman entre MoSCoW y votación en los \textbf{20 requisitos}, se asignó el orden de grupos $\mathrm{Must}<\mathrm{Should}<\mathrm{Could}<\mathrm{Won't}$ (mejor prioridad primero) y se transformaron en rangos promedio ante empates. Los 11 \emph{Must} ocupan las posiciones 1--11 (rango promedio 6); los cuatro \emph{Should}, 12--15 (rango de 13,5); los cuatro \emph{Could}, 16--19 (rango de 17,5); y \emph{Won't}, 20. La votación se ordenó de mayor a menor, también con rangos promedio para empates.
+\newpage
+\begin{longtable}{@{}lcrrr@{}}
+\caption{Rangos empleados para la correlación de Spearman}\label{tab:rangos}\\
+\toprule \textbf{ID} & \textbf{Grupo} & \textbf{Rango M} & \textbf{Puntos} & \textbf{Rango V}\\midrule
+\endfirsthead
+\toprule \textbf{ID} & \textbf{Grupo} & \textbf{Rango M} & \textbf{Puntos} & \textbf{Rango V}\\midrule
+\endhead
+\bottomrule
+\endfoot
+RF-01 & M & 6 & 18 & 6\\
+RF-02 & M & 6 & 33 & 3\\
+RF-03 & M & 6 & 39 & 1\\
+RF-04 & M & 6 & 34 & 2\\
+RF-05 & C & 17,5 & 8 & 15\\
+RF-06 & C & 17,5 & 10 & 12,5\\
+RF-07 & M & 6 & 17 & 7\\
+RF-08 & C & 17,5 & 6 & 17\\
+RF-09 & M & 6 & 19 & 5\\
+RF-10 & M & 6 & 28 & 4\\
+RF-11 & W & 20 & 1 & 20\\
+RF-12 & S & 13,5 & 13 & 9\\
+RC-01 & S & 13,5 & 9 & 14\\
+RC-02 & C & 17,5 & 5 & 18,5\\
+RC-03 & M & 6 & 10 & 12,5\\
+RC-04 & M & 6 & 15 & 8\\
+RC-05 & M & 6 & 12 & 10\\
+RC-06 & M & 6 & 11 & 11\\
+RC-07 & S & 13,5 & 7 & 16\\
+RC-08 & S & 13,5 & 5 & 18,5\\
+\end{longtable}
+\normalsize
+Debido a la presencia de empates, se calcula el coeficiente como correlación de Pearson entre ambos vectores de rangos promedio, en vez de emplear la expresión simplificada $1-6\sum d_i^2/[n(n^2-1)]$, que presupone ausencia de empates, en esta ocasion se propone la siguiente expresion:
+\begin{equation}
+\rho_s=\frac{\sum_{i=1}^{20}(R_{M,i}-\overline R_M)(R_{V,i}-\overline R_V)}{\sqrt{\sum_{i=1}^{20}(R_{M,i}-\overline R_M)^2\sum_{i=1}^{20}(R_{V,i}-\overline R_V)^2}} \approx \boxed{0{,}8158}.
+\end{equation}
+El valor muestra una \textbf{asociación positiva fuerte} entre el orden MoSCoW y el orden de puntos: los requisitos considerados más importantes y que tienden a obtener más puntos. 
 \section{Propuesta de priorización para la primera versión}
-\textbf{Pendiente de integración final.} La lista definitiva se establecerá después de disponer de los resultados Kano y verificar la restricción del 60\% de esfuerzo estimado para \emph{Must}. Se ponderarán además las dependencias técnicas y las obligaciones de seguridad: un requisito con pocos puntos no podrá excluirse únicamente por su resultado en la votación si constituye una condición indispensable para operar de forma segura. Los requisitos pospuestos se acompañarán de una justificación específica.
+Se propone una \textbf{primera versión (V1) de 15 requisitos} que incluya los 11 \emph{Must} y los cuatro \emph{Should}, en un orden orientativo de implementación según dependencias y valor operativo. La prioridad de la tabla no es una secuencia rígida de programación: el catálogo de habitaciones y las medidas de seguridad deben prepararse antes de habilitar los flujos que las requieren.
 
-\section*{Conclusiones parciales}
-La clasificación inicial describe 20 requisitos verificables y MoSCoW distingue las funciones imprescindibles de las mejoras diferibles. La matriz de votación permite ejemplificar la asignación de 100 puntos y ordenar las puntuaciones de forma transparente. La validación de estas prioridades requiere todavía respuestas Kano, votos reales y estimaciones de esfuerzo; por ese motivo, la comparación definitiva y el alcance aprobado de la primera versión permanecen abiertos.
+\small
+\begin{longtable}{@{}rL{1.4cm}L{1.65cm}L{9.3cm}r@{}}
+\caption{Lista propuesta para V1 con esfuerzo estimado}\label{tab:v1}\\
+\toprule
+\textbf{Orden} & \textbf{ID} & \textbf{MoSCoW} & \textbf{Justificación} & \textbf{UE}\\\\\midrule
+\endfirsthead
+\toprule \textbf{Orden} & \textbf{ID} & \textbf{MoSCoW} & \textbf{Justificación} & \textbf{UE}\\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & RF-03 & Must & Gestionar reservas constituye el proceso central del producto. & 7\\
+2 & RF-04 & Must & Evita la doble ocupación de una habitación en el mismo intervalo. & 5\\
+3 & RF-02 & Must & Permite consultar disponibilidad antes de reservar; Kano presenta O/I empatados. & 6\\
+4 & RF-10 & Must & Cierra el flujo de llegada y actualiza la ocupación registrada. & 5\\
+5 & RF-09 & Must & Asegura la identificación del huésped asociado a cada reserva. & 4\\
+6 & RF-01 & Must & Proporciona el catálogo de habitaciones necesario para todas las operaciones. & 5\\
+7 & RF-07 & Must & Permite liberar cupos y gestionar cancelaciones antes del ingreso. & 4\\
+8 & RC-04 & Must & Control de permisos indispensable para el acceso autorizado. & 4\\
+9 & RC-05 & Must & Transporte cifrado obligatorio para credenciales y datos personales. & 3\\
+10 & RC-06 & Must & Respaldos y restauración protegen información operativa crítica. & 3\\
+11 & RC-03 & Must & Disponibilidad del servicio necesaria para operar la recepción. & 4\\
+12 & RF-12 & Should & Facilita la revisión de llegadas; Kano tiene M como categoría más frecuente. & 6\\
+13 & RC-01 & Should & Establece un objetivo medible de respuesta para consultas frecuentes. & 9\\
+14 & RC-07 & Should & Valida que recepción complete sus tareas sin asistencia. & 9\\
+15 & RC-08 & Should & Define criterios de accesibilidad que conviene diseñar desde el inicio. & 10\\
+\midrule
+\multicolumn{4}{r}{\textbf{Total estimado V1}} & \textbf{84}\\\\
+\end{longtable}
+\normalsize
 
+\textbf{Control de esfuerzo de la V1.} El conjunto propuesto suma 84 UE
+(50 UE \emph{Must} y 34 UE \emph{Should}); los cinco requisitos diferidos
+suman 16 UE. Al verificar la restricción sobre la propia V1,
+\begin{equation}
+E_{\mathrm{Must,V1}}=\frac{50}{84}\times100\approx59{,}52\%\leq60\%.
+\end{equation}
+En ambas bases de comparación, el grupo \emph{Must} permanece dentro del límite del 60%;
+el margen en V1 es reducido y exige reevaluación ante cambios de alcance.
+
+\newpage
+\subsection{Requisitos fuera de V1}
+\small
+\begin{longtable}{@{}L{1.6cm}L{1.7cm}L{10.9cm}@{}}
+\caption{Requisitos aplazados y fundamento}\label{tab:fuera}\\
+\toprule \textbf{ID} & \textbf{MoSCoW} & \textbf{Justificación del aplazamiento}\\midrule
+\endfirsthead
+\toprule \textbf{ID} & \textbf{MoSCoW} & \textbf{Justificación del aplazamiento}\\midrule
+\endhead
+\bottomrule
+\endfoot
+RF-05 & Could & Correo de confirmación sustituible por comunicación manual; Kano muestra A como categoría modal.\\
+RF-06 & Could & El cambio de fechas puede resolverse inicialmente cancelando y creando otra reserva; Kano arroja tres A, dos R y una Q.\\
+RF-08 & Could & El registro previo no impide realizar el check-in presencial; Kano presenta empate O/A.\\
+RC-02 & Could & La meta estricta de tiempo de check-in puede incorporarse tras validar el flujo básico.\\
+RF-11 & Won't & El recordatorio automático admite una fase posterior y presenta categoría Kano modal I.\\
+\end{longtable}
+\normalsize
+
+\textbf{Condiciones para aprobar V1.} La aceptación de la primera versión
+se condiciona a: (i) verificar con el equipo las estimaciones y mantener los
+\emph{Must} dentro del 60\% del esfuerzo de V1 (50/84 UE en esta propuesta);
+(ii) comprobar mediante pruebas los 11 requisitos \emph{Must}, especialmente
+la ausencia de reservas superpuestas (RF-04), el control de acceso (RC-04),
+el cifrado TLS (RC-05), la restauración (RC-06) y la disponibilidad mensual
+(RC-03); (iii) validar los cuatro \emph{Should} según sus criterios
+verificables de rendimiento, usabilidad y accesibilidad; y (iv) confirmar
+que las dependencias, la capacidad del equipo y el plazo permiten entregar
+el alcance acordado. 
+
+\section*{Conclusiones}
+La aplicación conjunta de MoSCoW, Kano y votación ponderada permitió distinguir
+las necesidades operativas, la percepción de los participantes y la importancia
+relativa de los 20 requisitos para el hostal turistico. MoSCoW agrupa un total de 11 requisitos
+\emph{Must}, cuatro \emph{Should}, cuatro \emph{Could} y uno \emph{Won't}.
+Las seis respuestas Kano abarcan ocho requisitos y revelan acuerdos,
+empates y respuestas cuestionables que deben interpretarse considerando
+el tamaño reducido de la muestra. La correlación de Spearman
+($\rho_s\approx0{,}8158$) indica una asociación positiva fuerte entre
+MoSCoW y las puntuaciones ponderadas, sin implicar que ambos métodos sean
+equivalentes ni que sustituyan la validación funcional.
+
+Para la V1 se proponen 15 requisitos: las capacidades críticas de reservas,
+recepción, seguridad y recuperación, junto con cuatro mejoras de calidad y
+operación. Su esfuerzo preliminar suma 84 UE, de las cuales 50 corresponden
+a los \emph{Must} (59,52\% de V1); los cinco requisitos aplazados
+representan 16 UE. Por tanto, la planificación satisface el límite del 60\%
+con las estimaciones actuales, pero requiere reestimación antes de aprobar
+el compromiso de entrega. La aceptación final debe basarse en pruebas de
+los criterios verificables de V1 y en la confirmación del esfuerzo y los
+recursos disponibles, sin sacrificar seguridad ni continuidad operativa.
+\newpage
 \bibliographystyle{IEEEtran}
 \bibliography{referencias}
 \end{document}
-
