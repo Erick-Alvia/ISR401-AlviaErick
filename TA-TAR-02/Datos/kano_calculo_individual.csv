@@ -1,0 +1,49 @@
+﻿Participante,Par_Kano,Requisito,Respuesta_funcional,Respuesta_disfuncional,Categoria_Kano
+K-01,K01,RF-02,Considero que debería ser así.,Me es indiferente.,I
+K-01,K02,RF-04,Me gustaría que fuera así.,No me gustaría que fuera así.,O
+K-01,K03,RF-05,Me gustaría que fuera así.,Me es indiferente.,A
+K-01,K04,RF-06,Me gustaría que fuera así.,Podría aceptarlo.,A
+K-01,K05,RF-08,Me es indiferente.,Me es indiferente.,I
+K-01,K06,RF-10,Me gustaría que fuera así.,No me gustaría que fuera así.,O
+K-01,K07,RF-12,Me gustaría que fuera así.,Podría aceptarlo.,A
+K-01,K08,RF-11,Considero que debería ser así.,Me es indiferente.,I
+K-02,K01,RF-02,Me gustaría que fuera así.,Me gustaría que fuera así.,Q
+K-02,K02,RF-04,Me gustaría que fuera así.,Me gustaría que fuera así.,Q
+K-02,K03,RF-05,Me gustaría que fuera así.,Me gustaría que fuera así.,Q
+K-02,K04,RF-06,Me gustaría que fuera así.,Me gustaría que fuera así.,Q
+K-02,K05,RF-08,Me gustaría que fuera así.,Me gustaría que fuera así.,Q
+K-02,K06,RF-10,Me gustaría que fuera así.,Me gustaría que fuera así.,Q
+K-02,K07,RF-12,Me gustaría que fuera así.,Me gustaría que fuera así.,Q
+K-02,K08,RF-11,Me gustaría que fuera así.,Me gustaría que fuera así.,Q
+K-03,K01,RF-02,Me gustaría que fuera así.,No me gustaría que fuera así.,O
+K-03,K02,RF-04,Considero que debería ser así.,No me gustaría que fuera así.,M
+K-03,K03,RF-05,Considero que debería ser así.,No me gustaría que fuera así.,M
+K-03,K04,RF-06,No me gustaría que fuera así.,Me gustaría que fuera así.,R
+K-03,K05,RF-08,Me gustaría que fuera así.,No me gustaría que fuera así.,O
+K-03,K06,RF-10,Me gustaría que fuera así.,No me gustaría que fuera así.,O
+K-03,K07,RF-12,Considero que debería ser así.,No me gustaría que fuera así.,M
+K-03,K08,RF-11,Me gustaría que fuera así.,No me gustaría que fuera así.,O
+K-04,K01,RF-02,Considero que debería ser así.,Podría aceptarlo.,I
+K-04,K02,RF-04,Considero que debería ser así.,Me es indiferente.,I
+K-04,K03,RF-05,Considero que debería ser así.,Podría aceptarlo.,I
+K-04,K04,RF-06,Me gustaría que fuera así.,Me es indiferente.,A
+K-04,K05,RF-08,Me gustaría que fuera así.,No me gustaría que fuera así.,O
+K-04,K06,RF-10,Considero que debería ser así.,Podría aceptarlo.,I
+K-04,K07,RF-12,Me gustaría que fuera así.,No me gustaría que fuera así.,O
+K-04,K08,RF-11,Me gustaría que fuera así.,Me es indiferente.,A
+K-05,K01,RF-02,Considero que debería ser así.,No me gustaría que fuera así.,M
+K-05,K02,RF-04,Me es indiferente.,No me gustaría que fuera así.,M
+K-05,K03,RF-05,Me gustaría que fuera así.,Me es indiferente.,A
+K-05,K04,RF-06,Me gustaría que fuera así.,Me es indiferente.,A
+K-05,K05,RF-08,Me gustaría que fuera así.,Me es indiferente.,A
+K-05,K06,RF-10,Considero que debería ser así.,Me es indiferente.,I
+K-05,K07,RF-12,Considero que debería ser así.,No me gustaría que fuera así.,M
+K-05,K08,RF-11,Considero que debería ser así.,Me es indiferente.,I
+K-06,K01,RF-02,Me gustaría que fuera así.,No me gustaría que fuera así.,O
+K-06,K02,RF-04,Considero que debería ser así.,No me gustaría que fuera así.,M
+K-06,K03,RF-05,Me gustaría que fuera así.,No me gustaría que fuera así.,O
+K-06,K04,RF-06,No me gustaría que fuera así.,Me gustaría que fuera así.,R
+K-06,K05,RF-08,Me gustaría que fuera así.,Podría aceptarlo.,A
+K-06,K06,RF-10,Considero que debería ser así.,Podría aceptarlo.,I
+K-06,K07,RF-12,Me es indiferente.,Me es indiferente.,I
+K-06,K08,RF-11,Podría aceptarlo.,Me es indiferente.,I
